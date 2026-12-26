@@ -82,7 +82,7 @@ export const featuredProjects: FeaturedProject[] = [
     points: [
       'Trained with MTF-based synthetic degradation and residual reconstruction, so no high-resolution thermal reference is needed.',
       'The Planck/radiance-domain constraint limits optical texture leaking into the thermal output. Evaluated on SSIM, PSNR and RMSE in kelvin.',
-      'Quantized and deployed on an NVIDIA Jetson. The accompanying paper is accepted at IEEE ICECA 2026.',
+      'Quantized and deployed on an NVIDIA Jetson. The accompanying paper is published at IEEE ICECA 2026.',
     ],
     tags: ['PyTorch', 'ResUNet', 'FiLM fusion', 'RasterIO', 'Landsat 8', 'NVIDIA Jetson'],
   },
@@ -142,7 +142,7 @@ export const experience: Role[] = [
     role: 'Computer Vision Engineer (Trainee)',
     company: 'Karunya Innovation and Design Studio',
     location: 'Coimbatore, India',
-    period: 'Jul 2024 – Dec 2025',
+    period: 'Jul 2024 – Dec 2024',
     points: [
       'Deployed real-time CCTV analytics with NVIDIA DeepStream SDK, raising streaming throughput 40% (15 to 21 FPS).',
       'Optimized YOLOv8 and Mask R-CNN with TensorRT INT8 quantization, reducing latency by 60%.',
@@ -261,7 +261,7 @@ export const publications = [
   {
     title: 'Physics-Guided Residual Super-Resolution for Thermal Infrared Satellite Imagery',
     venue: 'IEEE ICECA 2026',
-    status: 'Accepted',
+    status: 'Published',
   },
   {
     title: 'Smart Security Management using IoT and HC-05 Bluetooth Module',

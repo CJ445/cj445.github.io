@@ -139,7 +139,7 @@ export const stageContent: StageContent[] = [
     shot: 8,
     sheet: 'education',
     headline: 'The link to everything else.',
-    lede: 'Education, one accepted paper, and the certifications that back the work.',
+    lede: 'Education, one published paper, and the certifications that back the work.',
     callouts: [
       { anchor: [-0.55, -0.02, 0.64], title: education.degree, text: `${education.school}, ${education.period}. CGPA 7.75 / 10.` },
       { anchor: [-0.15, -0.02, 0.64], title: publications[0].venue, text: `${publications[0].status}: ${publications[0].title}` },
