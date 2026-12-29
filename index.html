@@ -1,44 +1,329 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/cyril.jpg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Cyril Jacob — software engineer building backend and distributed systems, cloud infrastructure, and computer vision pipelines."
-    />
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      // Set the appearance before first paint so night never flashes white.
-      (function () {
-        try {
-          var agent = /[?&]mode=agent\b/.test(location.search) || localStorage.getItem('mode') === 'agent';
-          if (agent) {
-            document.documentElement.classList.add('agent');
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#000000');
-          }
-          var saved = localStorage.getItem('theme');
-          var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-          if (dark) document.documentElement.classList.add('dark');
-          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-          if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#07090e');
-        } catch (e) {}
-      })();
-    </script>
-    <link rel="alternate" type="text/markdown" href="/agent.md" title="Agent mode: the whole portfolio as one markdown file" />
-    <title>Cyril Jacob — Software Engineer</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <!-- GoatCounter: cookieless, privacy-friendly visit counting -->
-    <script data-goatcounter="https://cj445.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyril Jacob, software engineer</title>
+<meta name="description" content="Cyril Jacob is a software engineer working across backend, cloud and AI. See his projects, resume and contact details.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/cyril.jpg">
+<link rel="canonical" href="https://cj445.github.io/">
+<link rel="alternate" type="text/markdown" href="/agent.md" title="The whole portfolio as one plain text file">
+<meta name="theme-color" content="#ecedee">
+<meta property="og:title" content="Cyril Jacob, software engineer">
+<meta property="og:description" content="Cyril Jacob is a software engineer working across backend, cloud and AI. See his projects, resume and contact details.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cj445.github.io/">
+<meta property="og:image" content="https://cj445.github.io/cyril.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#ecedee}
+a{color:#15191d;text-underline-offset:5px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+a:focus-visible,button:focus-visible{outline:2px solid #15191d;outline-offset:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:grab}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:64px;border-radius:50%;background:transparent}
+input[type=range]::-moz-range-thumb{width:64px;height:64px;border:0;border-radius:50%;background:transparent}
+input[type=range]:focus-visible{outline:2px solid #15191d;outline-offset:2px;border-radius:32px}
+.hero{height:clamp(660px,100vh,880px);height:clamp(660px,100svh,880px)}.copy{max-width:430px}.now{display:none}
+.shots{grid-template-columns:minmax(0,1fr)}@media(min-width:640px){.shots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1099px){.hero{height:clamp(730px,100vh,900px);height:clamp(730px,100svh,900px)}.copy{max-width:none}.stops{display:none!important}.now{display:flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:389px){.hero{height:clamp(790px,100vh,900px);height:clamp(790px,100svh,900px)}}
+</style>
+<style>html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl"><div style="font-family: 'Hanken Grotesk', sans-serif; color: #15191d; background: #ecedee; font-size: 19px; line-height: 1.5">
+  <section class="hero" onPointerMove="{{move}}" onPointerDown="{{move}}" onPointerLeave="{{leave}}" style="position: relative; overflow: hidden">
+    <canvas ref="{{canvas}}" role="img" aria-label="{{alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y"></canvas>
+    <div style="position: relative; height: 100%; box-sizing: border-box; max-width: 1360px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 56px) 26px; display: flex; flex-direction: column; pointer-events: none">
+      <header style="display: flex; flex-wrap: wrap; gap: 4px clamp(10px, 3vw, 30px); font-size: clamp(15px, 4.4vw, 19px); pointer-events: auto"><span style="font-weight: 600; margin-right: auto; padding: 8px 0">Cyril Jacob</span><a href="#work" style="padding: 8px 0">Projects</a><a href="#resume" style="padding: 8px 0">Resume</a><a href="#contact" style="padding: 8px 0">Contact</a></header>
+      <div class="copy" aria-live="polite" style="margin-top: auto; padding-bottom: 30px">
+        <h1 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.5vw, 60px); line-height: 1.03; letter-spacing: -0.04em; text-wrap: balance">{{head}}</h1>
+        <p style="margin: 18px 0 0; font-size: 20px; color: #3b434a">{{text}}</p>
+        <p style="margin: 20px 0 0; pointer-events: auto"><a href="{{href}}" onClick="{{openFromHero}}" style="display: inline-block; background: #15191d; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 18px; padding: 13px 24px; border-radius: 28px">{{button}}</a></p>
+      </div>
+      <div style="pointer-events: auto">
+        <div style="position: relative; height: 64px; margin: 0 32px">
+          <div aria-hidden="true" style="position: absolute; left: -32px; right: -32px; top: 30px; height: 4px; border-radius: 2px; background: #c3c8cc"></div>
+          <div aria-hidden="true" style="position: absolute; left: -32px; top: 30px; height: 4px; border-radius: 2px; background: #15191d; width: calc({{pos}} + 32px)"></div>
+          <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><span aria-hidden="true" style="position: absolute; left: {{t.left}}; top: 24px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; box-sizing: border-box; border: 3px solid {{t.ring}}; background: #ecedee"></span></sc-for>
+          <div aria-hidden="true" style="position: absolute; left: {{pos}}; top: 0; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; background: #15191d; display: flex; align-items: center; justify-content: center"><svg width="32" height="16" viewBox="0 0 32 16" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 3 8l6 6M23 2l6 6-6 6"></path></svg></div>
+          <p aria-hidden="true" style="opacity: {{hintO}}; transition: opacity 200ms; position: absolute; left: calc({{pos}} + 44px); top: -2px; margin: 0; white-space: nowrap; background: #ecedee; padding: 0 12px; line-height: 64px; height: 64px; font-weight: 600; pointer-events: none">Drag me to see my projects</p>
+          <input type="range" min="0" max="5" step="0.01" value="{{v}}" onInput="{{slide}}" onChange="{{slide}}" onPointerUp="{{snap}}" onKeyDown="{{keys}}" aria-label="Move through my projects" aria-valuetext="{{now}}" style="position: absolute; left: -32px; top: 0; width: calc(100% + 64px); height: 64px; margin: 0; touch-action: none">
+        </div>
+        <div class="stops" style="position: relative; height: 46px; margin: 0 32px; display: block"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{t.go}}" aria-pressed="{{t.on}}" style="position: absolute; left: {{t.left}}; transform: translateX({{t.shift}}); margin-left: {{t.nudge}}; white-space: nowrap; font: inherit; font-size: 17px; font-weight: {{t.w}}; color: {{t.c}}; background: transparent; border: 0; padding: 8px 0; min-height: 44px; cursor: pointer">{{t.name}}</button></sc-for></div>
+        <div class="now" style="justify-content: space-between; gap: 16px; padding-top: 8px; min-height: 44px; align-items: center"><strong style="font-weight: 600">{{now}}</strong><button type="button" onClick="{{next}}" style="font: inherit; font-weight: 600; color: #15191d; background: transparent; border: 0; text-decoration: underline; text-underline-offset: 5px; min-height: 44px; padding: 0; cursor: pointer">{{nextLabel}}</button></div>
+      </div>
+    </div>
+  </section>
+
+  <main style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 100px clamp(20px, 4vw, 56px) 88px; display: flex; flex-direction: column; gap: 112px">
+    <section id="work">
+      <h2 style="margin: 0 0 12px; font-weight: 500; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.04em">Projects</h2>
+      <p style="margin: 0 0 36px; color: #3b434a">Click any project to open the full story here.</p>
+      <sc-for list="{{projects}}" as="p" hint-placeholder-count="6">
+        <article id="{{p.id}}" style="border-top: 1px solid #15191d; scroll-margin-top: 16px">
+          <h3 style="margin: 0; font: inherit"><button type="button" onClick="{{p.toggle}}" aria-expanded="{{p.open}}" style="font: inherit; color: inherit; text-align: left; width: 100%; box-sizing: border-box; background: transparent; border: 0; padding: 26px 0; cursor: pointer; display: flex; gap: 24px; align-items: center"><span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px 40px; align-items: baseline"><span style="flex: 1 1 380px; font-weight: 500; font-size: clamp(26px, 2.9vw, 40px); line-height: 1.1; letter-spacing: -0.03em">{{p.title}}</span><span style="flex: 1 1 320px; color: #3b434a">{{p.line}}</span></span><span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #15191d; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{p.dot}}; color: {{p.dotInk}}; transform: rotate({{p.turn}}); transition: transform 350ms, background-color 350ms"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v14M3 10h14"></path></svg></span></button></h3>
+          <div style="display: grid; grid-template-rows: {{p.rows}}; visibility: {{p.vis}}; transition: grid-template-rows 450ms cubic-bezier(.3,0,.1,1), visibility 450ms"><div style="overflow: hidden; min-height: 0">
+            <div style="padding: 8px 0 56px; display: flex; flex-wrap: wrap; gap: 32px 72px">
+              <div style="flex: 1 1 380px; min-width: 0">
+                <p style="margin: 0; font-size: 22px; line-height: 1.45">{{p.intro}}</p>
+                <ul style="margin: 24px 0 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 12px; color: #3b434a"><sc-for list="{{p.points}}" as="x" hint-placeholder-count="3"><li>{{x}}</li></sc-for></ul>
+                <p style="margin: 24px 0 0"><strong style="font-weight: 600">Built with</strong> {{p.tools}}</p>
+                <sc-if value="{{p.code}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0"><a href="{{p.code}}" target="_blank" rel="noopener" style="font-weight: 600">See the code on GitHub</a></p></sc-if>
+                <sc-if value="{{p.demo}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0"><a href="{{p.demo}}" style="font-weight: 600">Open the live demo</a></p></sc-if>
+              </div>
+              <sc-if value="{{p.isSat}}" hint-placeholder-val="{{ false }}"><figure style="margin: 0; flex: 1.3 1 460px; min-width: 0"><img src="/img/satellite.jpg" alt="The same street in three crops: super-resolved output, high-resolution reference and low-resolution input" loading="lazy" style="width: 100%; display: block"><figcaption style="margin-top: 10px; font-size: 16px; color: #3b434a">Our output (SR), the reference (HR) and the original input (LR).</figcaption></figure></sc-if>
+              <sc-if value="{{p.isHeat}}" hint-placeholder-val="{{ false }}"><figure style="margin: 0; flex: 1.3 1 460px; min-width: 0"><img src="/img/thermal-panels.jpg" alt="Six panels for one coastline: colour, panchromatic, low-resolution thermal, ground truth, super-resolved thermal and the temperature error" loading="lazy" style="width: 100%; display: block"><figcaption style="margin-top: 10px; font-size: 16px; color: #3b434a">One test scene, from the inputs to the sharpened result and its error map.</figcaption></figure></sc-if>
+            </div>
+            <sc-if value="{{p.isSat}}" hint-placeholder-val="{{ false }}">
+              <div style="background: #ffffff; padding: clamp(24px, 4vw, 56px); margin-bottom: 56px; display: flex; flex-direction: column; gap: 44px">
+                <h4 style="margin: 0; font-weight: 500; font-size: clamp(28px, 3vw, 42px); line-height: 1.08; letter-spacing: -0.03em">The full case study</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px 64px">
+                  <div><h5 style="margin: 0 0 8px; font-size: 22px; font-weight: 600">The challenge</h5><p style="margin: 0; color: #3b434a">A satellite never sits perfectly still, so two captures of the same ground differ by a fraction of a pixel. Each frame holds detail the other lacks. We had to fuse the pair into one sharper image, and then judge the result without a reference to compare it with.</p></div>
+                  <div><h5 style="margin: 0 0 8px; font-size: 22px; font-weight: 600">How it works</h5><p style="margin: 0; color: #3b434a">Take two low-resolution frames, align and fuse them, reconstruct one 512×512 image, then score it with a separate quality model that needs no reference.</p></div>
+                  <div><h5 style="margin: 0 0 8px; font-size: 22px; font-weight: 600">First candidate: HighRes-Net</h5><p style="margin: 0; color: #3b434a">A convolutional network with ShiftNet alignment, trained on 128-pixel patches and tuned with 50 Optuna trials. It needed 84 epochs to reach 40.5 dB PSNR and 0.96 SSIM.</p></div>
+                  <div><h5 style="margin: 0 0 8px; font-size: 22px; font-weight: 600">Submitted: enhanced dual SwinIR</h5><p style="margin: 0; color: #3b434a">A transformer trained on full images with a loss combining pixel error, structure, edges and perception. It reached 41.45 dB and 0.97 SSIM in 33 epochs.</p></div>
+                </div>
+                <div><h5 style="margin: 0 0 16px; font-size: 22px; font-weight: 600">Compared with other models</h5><div style="display: flex; flex-direction: column; gap: 12px"><sc-for list="{{bench}}" as="b" hint-placeholder-count="7"><div style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center"><span style="flex: 0 0 230px; font-weight: {{b.w}}">{{b.name}}</span><span aria-hidden="true" style="flex: 1 1 220px; height: 14px; background: #e3e6e8"><span style="display: block; height: 100%; width: {{b.bar}}; background: {{b.fill}}"></span></span><span style="flex: 0 0 210px; font-size: 17px; font-variant-numeric: tabular-nums">{{b.score}}</span></div></sc-for></div><p style="margin: 14px 0 0; font-size: 16px; color: #3b434a">Bars show PSNR out of 45 dB.</p></div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px 64px">
+                  <div><h5 style="margin: 0 0 8px; font-size: 22px; font-weight: 600">Judging without a reference</h5><p style="margin: 0; color: #3b434a">We trained a ViT and ResNet-50 hybrid on 17,344 image pairs built from 1,084 scenes, using blur, misalignment, jitter and noise at three strengths. NIQE and BRISQUE, two standard no-reference measures, also rated the SwinIR images as sharper than interpolation.</p></div>
+                  <div><h5 style="margin: 0 0 8px; font-size: 22px; font-weight: 600">What we learned</h5><p style="margin: 0; color: #3b434a">The loss mattered more than the parameter search. Attention suited satellite texture. And a high PSNR can still look soft, which is why the quality model was worth building.</p></div>
+                  <div><h5 style="margin: 0 0 8px; font-size: 22px; font-weight: 600">What I'd change</h5><p style="margin: 0; color: #3b434a">Fix the optimizer to AdamW from the start instead of spending trials on it, and give the edge loss its own tuning study.</p></div>
+                  <div><h5 style="margin: 0 0 8px; font-size: 22px; font-weight: 600">Team and sources</h5><p style="margin: 0; color: #3b434a">Team HumbleOps: Ayush R David, Cyril Jacob and Basil Shaji. Built on HighRes-net (Deudon et al., 2020), SwinIR (Liang et al., 2021) and Optuna (Akiba et al., 2019).</p></div>
+                </div>
+              </div>
+            </sc-if>
+          </div></div>
+        </article>
+      </sc-for>
+      <div style="border-top: 1px solid #15191d"></div>
+    </section>
+
+    <section>
+      <h2 style="margin: 0 0 36px; font-weight: 500; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.04em">On stage with ISRO</h2>
+      <div class="shots" style="display: grid; gap: clamp(8px, 1.3vw, 16px)">
+        <img src="/img/bah-group.jpg" alt="All the finale participants and organisers in the NRSC auditorium" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 46% 50%">
+        <img src="/img/bah-banner.jpg" alt="The finale screen naming Team HumbleOps: Cyril Jacob, Basil Shaji and Ayush David" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%">
+        <img src="/img/bah-nrsc.jpg" alt="The NRSC outreach building in Hyderabad beside a launch vehicle model" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 47%">
+      </div>
+      <p style="margin: 18px 0 0; max-width: 44em; color: #3b434a">I led Team HumbleOps to 4th place nationally at the Bharatiya Antariksh Hackathon 2025. The finale was held at ISRO's National Remote Sensing Centre in Hyderabad.</p>
+    </section>
+
+    <section id="resume">
+      <h2 style="margin: 0 0 12px; font-weight: 500; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.04em">Resume</h2>
+      <p style="margin: 0 0 24px"><a href="/Cyril_Jacob_Resume.pdf" style="font-weight: 600; display: inline-block; padding: 10px 0">Download my resume (PDF)</a></p>
+      <p style="margin: 0 0 36px; color: #3b434a">Everything else, one section at a time.</p>
+      <sc-for list="{{resume}}" as="p" hint-placeholder-count="6">
+        <article style="border-top: 1px solid #15191d">
+          <h3 style="margin: 0; font: inherit"><button type="button" onClick="{{p.toggle}}" aria-expanded="{{p.open}}" style="font: inherit; color: inherit; text-align: left; width: 100%; background: transparent; border: 0; padding: 20px 0; cursor: pointer; display: flex; gap: 24px; align-items: center"><span style="flex: 1; min-width: 0; font-weight: 500; font-size: clamp(23px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -0.025em">{{p.title}}</span><span aria-hidden="true" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; transform: rotate({{p.turn}}); transition: transform 350ms"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v14M3 10h14"></path></svg></span></button></h3>
+          <div style="display: grid; grid-template-rows: {{p.rows}}; visibility: {{p.vis}}; transition: grid-template-rows 450ms cubic-bezier(.3,0,.1,1), visibility 450ms"><div style="overflow: hidden; min-height: 0"><div style="padding: 4px 0 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 30px 64px"><sc-for list="{{p.items}}" as="x" hint-placeholder-count="3"><div><p style="margin: 0; font-weight: 600; font-size: 21px; line-height: 1.3">{{x.t}}</p><p style="margin: 6px 0 0; color: #3b434a">{{x.s}}</p><sc-if value="{{x.href}}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0"><a href="{{x.href}}" target="_blank" rel="noopener">Read it on Medium</a></p></sc-if></div></sc-for></div></div></div>
+        </article>
+      </sc-for>
+      <div style="border-top: 1px solid #15191d"></div>
+    </section>
+  </main>
+  <footer id="contact" style="background: #15191d; color: #ffffff"><div style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 80px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: flex-end"><div style="flex: 1 1 520px; min-width: 0"><p style="margin: 0 0 10px; font-size: 21px; color: #c9d0d5">I'm looking for a software engineering team in backend, cloud or AI.</p><a href="mailto:itscyriljacob@gmail.com" style="color: #ffffff; font-weight: 500; font-size: clamp(24px, 4.4vw, 58px); letter-spacing: -0.035em; overflow-wrap: anywhere">itscyriljacob@gmail.com</a></div><a href="https://github.com/cj445" target="_blank" rel="noopener" style="color: #ffffff; padding: 8px 0">GitHub</a><a href="https://www.linkedin.com/in/thecyriljacob/" target="_blank" rel="noopener" style="color: #ffffff; padding: 8px 0">LinkedIn</a><a href="https://medium.com/@thecyriljacob" target="_blank" rel="noopener" style="color: #ffffff; padding: 8px 0">Medium</a></div></footer>
+</div></template>
+<script>
+// Tiny renderer: fills the page template from the component's values and updates only what changed.
+class DCLogic{constructor(){this.props={}}setState(u){const prev=this.state;this.state={...prev,...(typeof u==='function'?u(prev):u)};this.__draw&&this.__draw(prev)}}
+function start(C){
+  const c=new C(),tpl=document.getElementById('tpl').content,root=document.getElementById('root');
+  const get=(p,s)=>p.trim().split('.').reduce((o,k)=>o==null?o:o[k],s),whole=a=>{const m=/^\{\{([^}]*)\}\}$/.exec(a.trim());return m&&m[1]},fill=(a,s)=>a.replace(/\{\{([^}]*)\}\}/g,(_,p)=>get(p,s)??'');
+  let refs;
+  const make=(n,s,out)=>{
+    if(n.nodeType===3){out.append(fill(n.data,s));return}if(n.nodeType!==1)return;
+    if(n.localName==='sc-if'){if(get(whole(n.getAttribute('value')),s))n.childNodes.forEach(k=>make(k,s,out));else out.append(document.createComment(''));return}
+    if(n.localName==='sc-for'){(get(whole(n.getAttribute('list')),s)||[]).forEach(v=>n.childNodes.forEach(k=>make(k,{...s,[n.getAttribute('as')]:v},out)));return}
+    const e=n.cloneNode(false);e.__on={};
+    for(const a of [...n.attributes]){const w=whole(a.value);if(a.name==='ref'){e.removeAttribute('ref');e.__ref=get(w,s)}else if(a.name.startsWith('on')){e.removeAttribute(a.name);e.__on[a.name]=get(w,s)}else if(w||a.value.includes('{{'))e.setAttribute(a.name,fill(a.value,s))}
+    n.childNodes.forEach(k=>make(k,s,e));out.append(e)};
+  const hook=e=>{if(e.nodeType!==1)return;Object.entries(e.__on||{}).forEach(([k,f])=>{e[k]=f});if(e.__ref)refs.push([e.__ref,e]);e.childNodes.forEach(hook)};
+  const morph=(o,n)=>{
+    if(o.nodeType!==n.nodeType||o.localName!==n.localName){o.replaceWith(n);hook(n);return}
+    if(o.nodeType===3||o.nodeType===8){if(o.data!==n.data)o.data=n.data;return}
+    for(const a of n.attributes)if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);
+    if(o.localName==='input'&&o.value!==n.value)o.value=n.value;
+    Object.entries(n.__on||{}).forEach(([k,f])=>{o[k]=f});
+    const a=[...o.childNodes],b=[...n.childNodes];
+    b.forEach((x,i)=>{if(a[i])morph(a[i],x);else{o.append(x);hook(x)}});a.slice(b.length).forEach(x=>x.remove())};
+  const draw=()=>{refs=[];const f=document.createElement('div');const s=c.renderVals();tpl.childNodes.forEach(k=>make(k,s,f));const b=[...f.childNodes],a=[...root.childNodes];b.forEach((x,i)=>{if(a[i])morph(a[i],x);else{root.append(x);hook(x)}});refs.forEach(([g,e])=>g(e))};
+  c.__draw=prev=>{draw();c.componentDidUpdate&&c.componentDidUpdate({},prev)};
+  draw();window.__c=c;c.componentDidMount&&c.componentDidMount();
+}
+
+
+class Component extends DCLogic {
+  state = { p: 0, used: false, open: '', cv: 'work' };
+  mx = -9999; my = -9999; at = 0;
+  setCanvas = (el) => { this.el = el; };
+  componentDidMount() {
+    this.rm = matchMedia('(prefers-reduced-motion: reduce)');
+    this.onRm = () => this.start();
+    this.rm.addEventListener('change', this.onRm);
+    this.onSize = () => { if (this.rm.matches) this.start(); };
+    addEventListener('resize', this.onSize);
+    const want = (location.hash || '').slice(1);
+    if (['auto', 'sat', 'heat', 'search', 'iot', 'cctv', 'demo'].includes(want)) this.setState({ open: want });
+    fetch('/portrait-dots.json').then((r) => r.json()).then((d) => this.load(d)).catch(() => {});
+  }
+  load(d) {
+    const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', v = {}, S = d.dots;
+    for (let i = 0; i < 64; i++) v[A[i]] = i;
+    const N = (this.N = S.length / 5);
+    this.face = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const s = i * 5;
+      this.face[i * 3] = (v[S[s]] * 64 + v[S[s + 1]]) / 2047.5 - 1;
+      this.face[i * 3 + 1] = (v[S[s + 2]] * 64 + v[S[s + 3]]) / 2047.5 - 1;
+      this.face[i * 3 + 2] = (v[S[s + 4]] / 63) * d.pitch * 0.3857;
+    }
+    const rnd = () => new Float32Array(N).map(() => Math.random());
+    this.r = rnd(); this.q = rnd(); this.x = rnd(); this.y = rnd(); this.vx = new Float32Array(N); this.vy = new Float32Array(N);
+    this.placed = false; this.start();
+    this.wink = setTimeout(() => this.nudge(), 3200);
+  }
+  // Until someone uses the bar, the handle moves a little by itself to show that it can be dragged.
+  nudge() {
+    if (this.state.used || this.rm.matches) return;
+    const t0 = performance.now();
+    const go = (t) => {
+      const k = (t - t0) / 1900;
+      if (this.state.used) return;
+      if (k >= 1) { this.setState({ p: 0 }); return; }
+      this.setState({ p: Math.sin(k * Math.PI) * 0.42 }); this.nraf = requestAnimationFrame(go);
+    };
+    this.nraf = requestAnimationFrame(go);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); cancelAnimationFrame(this.nraf); clearTimeout(this.wink); this.rm && this.rm.removeEventListener('change', this.onRm); removeEventListener('resize', this.onSize); }
+  componentDidUpdate(_, prev) { if (this.rm && this.rm.matches && (!prev || prev.p !== this.state.p)) this.start(); }
+  start() {
+    cancelAnimationFrame(this.raf);
+    if (!this.N) return;
+    if (this.rm.matches) { this.draw(0, true); return; }
+    const loop = (t) => { this.draw(t / 1000, false); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  hill(x, z, t) { return Math.sin(x * 2.3 + z * 1.4 + t * 0.12) * 0.5 + Math.sin(x * 4.9 - z * 2.7 + 1.3) * 0.26 + Math.sin(x * 1.1 + z * 5.2 - t * 0.09) * 0.24; }
+  // Where dot i belongs in picture n: x and y in units of the figure's radius, then size and warmth.
+  place(n, i, t, o) {
+    const N = this.N, r = this.r[i], q = this.q[i];
+    if (n === 0) { o[0] = this.face[i * 3]; o[1] = this.face[i * 3 + 1]; o[2] = this.face[i * 3 + 2]; o[3] = -1; return; }
+    if (n === 1 || n === 2) {
+      const rows = 88, per = Math.floor(N / rows), row = Math.min(rows - 1, Math.floor(i / per)), u = ((i % per) / per) * 2 - 1, z = row / rows;
+      const h = this.hill(u * 1.5, z * 2.4, t), w = 0.74 + z * 0.32;
+      o[0] = u * w; o[1] = -0.62 + z * 1.36 - h * (0.16 + z * 0.17); o[2] = 0.42 + z * 0.6; o[3] = n === 2 ? Math.min(1, Math.max(0, h * 0.62 + 0.5)) : -1; return;
+    }
+    if (n === 3) {
+      const C = [[-0.55, -0.6, 0.27], [0.28, -0.7, 0.2], [0.76, -0.22, 0.25], [-0.86, 0.05, 0.17], [-0.12, -0.06, 0.32], [0.5, 0.36, 0.2], [-0.52, 0.56, 0.25], [0.12, 0.74, 0.19], [0.88, 0.7, 0.16]];
+      const c = C[i % 9], a = r * 6.2832 + t * 0.05 * (i % 2 ? 1 : -1), d = Math.pow(q, 0.75) * c[2] * 1.12;
+      o[0] = c[0] + Math.cos(a) * d; o[1] = c[1] + Math.sin(a) * d; o[2] = 1 - q * 0.55; o[3] = -1; return;
+    }
+    if (n === 4) {
+      const y = 1 - (2 * (i + 0.5)) / N, a = i * 2.399963 + t * 0.16, s = Math.sqrt(1 - y * y), z = Math.sin(a) * s, x = Math.cos(a) * s;
+      o[0] = (x * 0.96 + y * 0.28) * 0.92; o[1] = (y * 0.96 - x * 0.28) * 0.92; o[2] = 0.32 + (z + 1) * 0.4; o[3] = -1; return;
+    }
+    const g = i % 49, gx = (g % 7) - 3, gy = Math.floor(g / 7) - 3, a = r * 6.2832, wave = Math.sin(t * 1.3 - Math.hypot(gx, gy) * 0.95), d = q < 0.66 ? 0.07 + wave * 0.024 + (q - 0.33) * 0.012 : 0.024 * Math.sqrt((q - 0.66) / 0.34);
+    o[0] = gx * 0.275 + Math.cos(a) * d + 0.04; o[1] = gy * 0.275 + Math.sin(a) * d + 0.03; o[2] = 0.72; o[3] = -1;
+  }
+  draw(t, still) {
+    const el = this.el; if (!el || !this.N) return;
+    const W = el.clientWidth, H = el.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2); if (!W) return;
+    if (el.width !== Math.round(W * dpr) || el.height !== Math.round(H * dpr)) { el.width = Math.round(W * dpr); el.height = Math.round(H * dpr); }
+    const g = el.getContext('2d'), wide = W >= 1100;
+    this.at = still ? this.state.p : this.at + (this.state.p - this.at) * 0.2;
+    if (Math.abs(this.state.p - this.at) < 0.002) this.at = this.state.p;
+    const n = Math.min(5, Math.floor(this.at)), f0 = this.at - n, f = f0 * f0 * (3 - 2 * f0), mix = f > 0.001;
+    const box = Math.min(W, 1360), copy = el.parentElement.querySelector('.copy');
+    // Small screens: the figure takes exactly the room between the menu and the words.
+    const room = Math.max(200, (copy ? copy.offsetTop : H * 0.5) - 74);
+    this.room = still || !this.room ? room : this.room + (room - this.room) * 0.12;
+    const S = wide ? Math.min(box * 0.265, H * 0.37) : Math.min(W * 0.44, this.room / 2.04), cx = wide ? (W - box) / 2 + box * 0.7 : W * 0.5, cy = wide ? H * 0.465 : 68 + this.room / 2;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    if (!this.placed) { for (let i = 0; i < this.N; i++) { this.x[i] *= W; this.y[i] *= H; } this.placed = true; }
+    const a = [0, 0, 0, 0], b = [0, 0, 0, 0], k0 = (S / 360) * 1.12, R = wide ? 84 : 54, INK = '#15191d';
+    const hot = ['#2b0a63', '#4b0c84', '#6f1187', '#93217d', '#b43569', '#d04f50', '#e56f36', '#ef951f', '#e8b41c'];
+    let last = INK; g.fillStyle = INK;
+    for (let i = 0; i < this.N; i++) {
+      this.place(n, i, t, a);
+      let ox = a[0], oy = a[1], os = a[2], oh = a[3];
+      if (mix) { this.place(n + 1, i, t, b); ox += (b[0] - ox) * f; oy += (b[1] - oy) * f; os += (b[2] - os) * f; if (this.q[i] < f) oh = b[3]; }
+      const tx = cx + ox * S, ty = cy + oy * S;
+      if (still) { this.x[i] = tx; this.y[i] = ty; }
+      else {
+        const k = 0.018 + this.r[i] * 0.04;
+        this.vx[i] = (this.vx[i] + (tx - this.x[i]) * k) * 0.78; this.vy[i] = (this.vy[i] + (ty - this.y[i]) * k) * 0.78;
+        const dx = this.x[i] - this.mx, dy = this.y[i] - this.my, d2 = dx * dx + dy * dy;
+        if (d2 < R * R) { const d = Math.sqrt(d2) || 1, q = (1 - d / R) * 5; this.vx[i] += (dx / d) * q; this.vy[i] += (dy / d) * q; }
+        this.x[i] += this.vx[i]; this.y[i] += this.vy[i];
+      }
+      const c = oh < 0 ? INK : hot[Math.min(8, Math.floor(oh * 9))];
+      if (c !== last) { g.fillStyle = c; last = c; }
+      const s = os * k0;
+      if (s < 0.95) { const e = Math.max(0.2, s * 0.886); g.fillRect(this.x[i] - e, this.y[i] - e, e * 2, e * 2); } else { g.beginPath(); g.arc(this.x[i], this.y[i], s, 0, 6.2832); g.fill(); }
+    }
+  }
+  renderVals() {
+    const st = this.state, p = st.p, n = Math.round(p);
+    const D = [
+      ['Me', 'I turn noise into something useful.', 'I’m Cyril, a software engineer. Blurry images, scattered data, failing systems: I work out what’s really there, then build something that lasts.', 'See all my projects', 'work', 'A portrait of Cyril Jacob drawn in dots'],
+      ['Satellite images', 'Clearer pictures from space.', 'Two blurry satellite photos of the same place, combined into one sharp image.', 'Open this project', 'sat', 'Dots forming a landscape of hills'],
+      ['Heat images', 'Seeing heat from above.', 'The same landscape, read by temperature. My research sharpens heat images without making anything up.', 'Open this project', 'heat', 'The same landscape in colours from cool purple to warm yellow'],
+      ['Picture search', 'Describe it, and find it.', 'Similar pictures sit close together, so a sentence in your own words can lead you to the right one.', 'Open this project', 'search', 'Dots gathered into groups'],
+      ['Self-repairing AI', 'AI services that recover.', 'Push the sphere and it finds its shape again. My open source tool helps failing AI services do the same, with a person approving each repair.', 'Open this project', 'auto', 'A slowly turning sphere of dots'],
+      ['Connected devices', 'Many devices, one place.', 'A whole fleet of small computers, updated and looked after together.', 'Open this project', 'iot', 'A grid of small rings pulsing together']
+    ];
+    const d = D[n];
+    const jump = (i) => this.setState({ p: i, used: true });
+    const fold = (open) => ({ open, rows: open ? '1fr' : '0fr', vis: open ? 'visible' : 'hidden', turn: open ? '45deg' : '0deg', dot: open ? '#15191d' : 'transparent', dotInk: open ? '#ffffff' : '#15191d' });
+    const P = [
+      { id: 'auto', title: 'Inference Autopilot', line: 'Helps failing AI services recover', intro: 'When an AI service goes wrong, someone has to work out why, choose a fix and check that it worked. Inference Autopilot does the detective work and keeps a person in charge of every repair.', points: ['Watches real GPU telemetry, logs, metrics and health checks.', 'Finds the cause with clear, repeatable rules instead of guesswork.', 'Suggests a repair within set safety limits, and waits for approval.', 'Checks afterwards that the fix really worked, and keeps a record of every step.'], tools: 'Python, Rust, vLLM and Docker', code: 'https://github.com/CJ445/inference-autopilot' },
+      { id: 'sat', isSat: true, title: 'Satellite super-resolution', line: 'Two blurry photos become one sharp one', intro: 'Two low-resolution captures of the same place each hold detail the other is missing. As team lead for ISRO’s Bharatiya Antariksh Hackathon, I worked on fusing them into one clear image.', points: ['Compared two very different models on the same task before choosing one.', 'Designed a training loss that rewards crisp edges, not only good scores.', 'Built a second model to judge image quality when there’s no perfect version to compare with.'], tools: 'PyTorch, SwinIR, HighRes-Net, Optuna, ViT, ResNet-50 and GeoTIFF' },
+      { id: 'heat', isHeat: true, title: 'Heat images from space', line: 'Sharper thermal pictures that stay honest', intro: 'Thermal satellite images are usually much blurrier than ordinary ones. This model borrows sharp outlines from the ordinary image, while a physics rule stops it from inventing temperatures.', points: ['Learns without needing high-resolution thermal examples, which rarely exist.', 'Uses Planck’s law to keep every temperature believable.', 'Made small enough to run on an NVIDIA Jetson, a computer the size of a hand.', 'Reached the Smart India Hackathon 2025 Grand Finale on the ISRO track. The paper is published at IEEE ICECA 2026.'], tools: 'PyTorch, ResUNet, FiLM fusion, RasterIO, Landsat 8 and NVIDIA Jetson' },
+      { id: 'search', title: 'Visual search', line: 'Find a picture by describing it', intro: 'Type what you remember, or show a similar photo, and the search finds pictures that match the meaning. My team of three built it in Intel’s Unnati industrial training programme.', points: ['Places words and images in the same space, so they can be compared directly.', 'Indexes a large collection so that results come back quickly.', 'Works from either a sentence or a sample picture.'], tools: 'Python, Streamlit, ChromaDB, vision-language models and Docker', code: 'https://github.com/CJ445/Intel-Unnati-VLM' },
+      { id: 'iot', title: 'IoT fleet management', line: 'Many small computers, one place to care for them', intro: 'Looking after one device is easy. Looking after a hundred, spread across different places, needs a system. This platform is designed to update, watch and control a whole fleet of Raspberry Pis from one place.', points: ['Sends updates over the air, and undoes them if something goes wrong.', 'Shows the health of every device as it changes.', 'Sends commands to devices from anywhere.'], tools: 'Docker, PostgreSQL, MongoDB, Redis, MQTT and REST APIs', code: 'https://github.com/cj445/IoT-Fleet-Management' },
+      { id: 'cctv', title: 'Campus occupancy analytics', line: 'Understanding how busy a place is', intro: 'Live campus cameras, turned into a clear picture of how many people are on each floor. It was built during my time at Karunya Innovation and Design Studio.', points: ['Follows people across several live camera feeds and counts them in and out.', 'Lets cameras be added or removed while everything keeps running.', 'Streams events into a database that powers live dashboards.'], tools: 'NVIDIA DeepStream, Kafka, PostgreSQL, Grafana and Docker' },
+      { id: 'demo', title: 'Object detection in your browser', line: 'A live demo you can try right now', intro: 'Point your camera at something, or use the sample photo, and watch objects get named as they appear. Everything runs on your own device, so no picture ever leaves it.', points: ['Runs a full detection model inside the web page, with no server behind it.', 'Lets you switch between a precise model and a smaller, compressed one to compare speed.'], tools: 'YOLOv8n, ONNX Runtime Web, WebGPU and TypeScript', demo: '/demo/' }
+    ];
+    const C = [
+      { id: 'work', title: 'Experience', items: [['Software Engineering Intern, Graceful Management Systems', 'Remote, 2025. Automated Ubuntu server setup, built Azure DevOps delivery pipelines, deployed containerized microservices, and designed the data schemas for a retrieval-based AI application.'], ['Computer Vision Engineer (Trainee), Karunya Innovation and Design Studio', 'Coimbatore, July to December 2024. Ran live CCTV analytics with NVIDIA DeepStream and made YOLOv8 and Mask R-CNN faster with TensorRT.'], ['Industrial Trainee, Intel Unnati Program', '2025. Built a visual search engine with a team of three, guided by faculty mentors.'], ['Junior Software Developer (Internship), EthicCoders', 'Remote, 2021. Worked on Flutter apps for Android and iOS, including Joyful Lips, a digital version of a book. Also tested apps, supported customers and made launch material.']] },
+      { id: 'edu', title: 'Education and research', items: [['B.Tech in Computer Science Engineering (AI and ML)', 'Karunya Institute of Technology and Sciences, 2023 to 2027.'], ['Physics-Guided Residual Super-Resolution for Thermal Infrared Satellite Imagery', 'Published at IEEE ICECA 2026.'], ['Smart Security Management using IoT and HC-05 Bluetooth Module', 'Presented at ICISC 2024 and published on IEEE Xplore.']] },
+      { id: 'skills', title: 'Skills', items: [['Programming', 'Python, SQL, Bash and Rust'], ['Backend and data', 'REST APIs, microservices, PostgreSQL, MongoDB, MySQL, Redis, Apache Kafka, MQTT, ChromaDB and HNSW indexing'], ['Cloud and infrastructure', 'Azure, Azure DevOps, Azure Container Registry, Docker, Kubernetes, CI/CD, Linux, Netplan, networking, SSH and Grafana'], ['AI and computer vision', 'PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, ONNX, TensorRT, NVIDIA DeepStream, YOLOv8, Mask R-CNN, CLIP and RasterIO']] },
+      { id: 'lead', title: 'Leadership and awards', items: [['Bharatiya Antariksh Hackathon 2025, ISRO', '4th place nationally, as team lead.'], ['Smart India Hackathon 2025, ISRO track', 'Top 5 in the Grand Finale.'], ['Campus Lead, Google Developer Groups', '2024 to 2025. Led a student engineering community, its workshops and a state-level hackathon.'], ['Student Coordinator, Institution’s Innovation Council', 'Nov 2024 to Nov 2025. Coordinated student work for the Ministry of Education’s Innovation Cell.'], ['Workshops', 'Taught Python to IGCSE students, data science to college students and Arduino to school children.'], ['First places', 'A technical quiz, IoT Odyssey MK24 and the Academic Incentive Award.']] },
+      { id: 'cert', title: 'Certifications', items: [['Cloud and data', 'Microsoft Azure Fundamentals, SnowPro Associate: Platform and MongoDB'], ['AI', 'NVIDIA Deep Learning and AI on Jetson Nano, Duke University: RAG, University of London: Machine Learning for All, Scaler: PyTorch and OpenCV Bootcamp'], ['Industry', 'Intel Unnati Industrial Training Program']] },
+      { id: 'write', title: 'Writing', items: [['How to Run RT-DETR in DeepStream', 'A practical guide to real-time object detection inside NVIDIA’s DeepStream.', 'https://medium.com/@thecyriljacob/how-to-run-rt-detr-in-deepstream-c3e32940e71d'], ['What Is Buildspace, Anyway?', 'What it means to build projects in public, alongside a community of makers.', 'https://medium.com/@thecyriljacob/what-is-buildspace-anyway-78c825742cf4']] }
+    ];
+    const B = [['CrossSensor SISR', 12.3, '0.45'], ['TR-MISR', 32, '0.40'], ['MAT-light ×2', 33.5, '0.91'], ['SPOT6 interpolated SISR', 35.39, '0.88'], ['ESC-MISR', 39, '0.84'], ['HighRes-Net (original)', 41.5, '0.96'], ['Our dual SwinIR', 41.45, '0.97']];
+    return {
+      canvas: this.setCanvas, head: d[1], text: d[2], button: d[3], href: '#' + d[4], alt: d[5], now: d[0],
+      openFromHero: () => { if (n > 0) this.setState({ open: d[4], used: true }); },
+      v: p, pos: p * 20 + '%', hintO: st.used ? 0 : 1,
+      slide: (e) => { cancelAnimationFrame(this.nraf); this.setState({ p: Number(e.target.value), used: true }); },
+      snap: () => this.setState((s) => ({ p: Math.round(s.p) })),
+      keys: (e) => {
+        const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+        if (!by) return;
+        e.preventDefault(); jump(Math.min(5, Math.max(0, n + by)));
+      },
+      next: () => jump(n === 5 ? 0 : n + 1), nextLabel: n === 5 ? 'Back to the start' : 'Next project',
+      tabs: D.map((x, i) => ({ name: x[0], left: i * 20 + '%', on: i === n, w: i === n ? 600 : 400, c: i === n ? '#15191d' : '#4a535a', ring: i <= p + 0.01 ? '#15191d' : '#9aa2a8', shift: i === 0 ? '0' : i === 5 ? '-100%' : '-50%', nudge: i === 0 ? '-32px' : i === 5 ? '32px' : '0', go: () => jump(i) })),
+      move: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.mx = e.clientX - r.left; this.my = e.clientY - r.top; },
+      leave: () => { this.mx = -9999; this.my = -9999; },
+      projects: P.map((x) => ({ ...x, ...fold(st.open === x.id), toggle: () => this.setState({ open: st.open === x.id ? '' : x.id }) })),
+      resume: C.map((x) => ({ title: x.title, items: x.items.map((y) => ({ t: y[0], s: y[1], href: y[2] || '' })), ...fold(st.cv === x.id), toggle: () => this.setState({ cv: st.cv === x.id ? '' : x.id }) })),
+      bench: B.map((x, i) => ({ name: x[0], bar: (x[1] / 45) * 100 + '%', score: x[1].toFixed(2) + ' dB, SSIM ' + x[2], w: i === 6 ? 600 : 400, fill: i === 6 ? '#15191d' : '#9aa2a8' }))
+    };
+  }
+}
+
+start(Component);
+</script>
+<noscript><p style="font:19px/1.5 sans-serif;padding:24px">This page needs JavaScript. You can read <a href="/agent.md">the plain text version</a> or email itscyriljacob@gmail.com.</p></noscript>
+<script data-goatcounter="https://cj445.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
 </html>

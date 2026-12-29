@@ -1,23 +1,17 @@
 # Cyril Jacob — Portfolio
 
-Personal portfolio: experience, featured ISRO super-resolution projects with results, writing, and a live in-browser object-detection demo (YOLOv8n running FP32 vs INT8 on ONNX Runtime Web).
+Personal portfolio: a portrait drawn in moving dots that turns into each project as you drag, with projects, a case study and resume that open in place, plus a live in-browser object-detection demo (YOLOv8n running FP32 vs INT8 on ONNX Runtime Web).
 
 Live at **https://cj445.github.io**
 
-## Tech stack
+## How it is put together
 
-- [React 19](https://react.dev/) + [Vite](https://vitejs.dev/) + TypeScript
-- [Tailwind CSS v4](https://tailwindcss.com/)
-- [React Icons](https://react-icons.github.io/react-icons/)
-- [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) for the Inference Monitor
+- `index.html`: the whole main page, plain HTML and JavaScript with no framework. The portrait dots are in `public/portrait-dots.json`.
+- `demo/`: the live demo page, built with React 19, Tailwind CSS v4 and ONNX Runtime Web.
+- `reports/satellite-sr/`: forwards the old case study address to the main page.
+- `src/data/portfolio.ts`: facts used for `/agent.md`, a plain text copy of the portfolio made at build time.
 
-## Content
-
-All copy lives in `src/data/portfolio.ts`; the section components only render it. Project images are in `public/images/projects/`.
-
-## Agent mode
-
-The **Agent mode** button in the header swaps the UI for the whole portfolio as one markdown file, in green on black (`?mode=agent` opens it directly). The markdown is generated from `src/data/portfolio.ts` by `src/data/agentMarkdown.ts`, so it never drifts from the page. The build also emits it as `/agent.md` and embeds it in `index.html` inside `<noscript>`, so scrapers that don't run JavaScript get the same content.
+The previous version of the site is kept on the `old-site` branch.
 
 ## Run locally
 

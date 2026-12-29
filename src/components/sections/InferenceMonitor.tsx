@@ -346,7 +346,7 @@ const InferenceMonitor = () => {
         <div className="flex items-center justify-between border-b border-primary/10 px-4 py-3 text-sm">
           <span className="font-medium">YOLOv8n · object detection</span>
           <span className="flex items-center gap-2 text-xs text-secondary">
-            <span aria-hidden="true" className={`inline-block h-2 w-2 rounded-full ${running ? 'bg-green-500' : 'bg-primary/20'}`}></span>
+            <span aria-hidden="true" className={`inline-block h-2 w-2 rounded-full ${running ? 'bg-ok' : 'bg-primary/20'}`}></span>
             {running ? 'Live' : 'Idle'}
           </span>
         </div>

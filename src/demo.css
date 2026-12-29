@@ -1,0 +1,18 @@
+/* The live demo page, in the same look as the main page. */
+:root {
+  --ink: #15191d;
+  --ink-2: #4a5258;
+  --accent: #15191d;
+  --surface: #ecedee;
+  --raised: #f7f8f8;
+  --font-sans: "Hanken Grotesk", sans-serif;
+  --font-display: "Hanken Grotesk", sans-serif;
+}
+.demo { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px) 72px; }
+.demo header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 20px 0; font-size: 17px; }
+.demo header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; }
+.demo header .name { font-weight: 600; text-decoration: none; }
+.demo h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 500; line-height: 1.08; margin: clamp(24px, 5vw, 56px) 0 16px; text-wrap: balance; }
+.demo .lead { max-width: 60ch; font-size: 19px; line-height: 1.5; color: var(--ink-2); margin: 0 0 32px; }
+.demo .uppercase { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.demo a:focus-visible, .demo button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
