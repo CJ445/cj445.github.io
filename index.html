@@ -40,7 +40,7 @@ input[type=range]:focus-visible{outline:2px solid #15191d;outline-offset:2px;bor
 .roll{position:relative}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;white-space:nowrap}
 .rows{border-top:1px solid #c3c8cc;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.rows.on{cursor:grabbing}
 .row{border-bottom:1px solid #c3c8cc;padding:11px 0;color:#3b434a;transition:color 250ms}.rows.on .row{color:#6b747b}.rows.on .row.on{color:#15191d}
-.track{display:flex;width:max-content;will-change:transform;white-space:pre;font-size:clamp(16px,1.5vw,19px);line-height:1.4}
+.track{display:flex;width:max-content;white-space:pre;font-size:clamp(16px,1.5vw,19px);line-height:1.4}
 .hold{position:absolute;right:clamp(8px,3vw,44px);top:100%;width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
 @media(max-width:389px){.copy h1{font-size:8.6vw!important}.copy p:not(.acts):not(.proof){font-size:18px!important}}
 @media(min-width:1100px){.copy p{max-width:480px}.copy h1{font-size:clamp(46px,4vw,56px)!important}}
@@ -50,7 +50,7 @@ input[type=range]:focus-visible{outline:2px solid #15191d;outline-offset:2px;bor
 #menu div{max-width:1360px;margin:0 auto;box-sizing:border-box;padding:8px clamp(20px,4vw,56px);display:flex;gap:clamp(12px,3vw,30px)}#menu a{padding:9px 0}#menu a:first-child{margin-right:auto;font-weight:600;text-decoration:none}
 html.menu #menu{transform:none;visibility:visible}.bar{transition:top 260ms cubic-bezier(.2,.7,.2,1)}html.menu .bar:has(button[aria-expanded=true]){top:61px}
 html.pin .hero{position:sticky!important;top:var(--t,0px)}
-#trail{position:absolute;left:0;top:0;z-index:1;pointer-events:none}body{position:relative}
+#trail{position:absolute;left:0;top:0;z-index:1;pointer-events:none}#trail circle{visibility:hidden}#trail circle.on{visibility:visible}#tip{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#15191d;z-index:1;pointer-events:none;will-change:transform}body{position:relative}
 @keyframes point{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:no-preference){#work article:has(button[aria-expanded=true]) li{animation:point 450ms 250ms cubic-bezier(.2,.7,.2,1) backwards}#work article li:nth-child(2){animation-delay:400ms!important}#work article li:nth-child(3){animation-delay:550ms!important}#work article li:nth-child(n+4){animation-delay:700ms!important}}
 @media(max-width:389px){.hero{height:clamp(790px,100vh,900px);height:clamp(790px,100svh,900px)}}
@@ -73,10 +73,10 @@ html.pin .hero{position:sticky!important;top:var(--t,0px)}
       <div style="pointer-events: auto">
         <div style="position: relative; height: 64px; margin: 0 32px">
           <div aria-hidden="true" style="position: absolute; left: -32px; right: -32px; top: 30px; height: 4px; border-radius: 2px; background: #c3c8cc"></div>
-          <div aria-hidden="true" style="position: absolute; left: -32px; top: 30px; height: 4px; border-radius: 2px; background: #15191d; width: calc({{pos}} + 32px)"></div>
+          <div aria-hidden="true" style="position: absolute; left: -32px; top: 30px; height: 4px; border-radius: 2px; background: #15191d; width: calc(var(--p, 0%) + 32px)"></div>
           <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><span aria-hidden="true" style="position: absolute; left: {{t.left}}; top: 24px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; box-sizing: border-box; border: 3px solid {{t.ring}}; background: #ecedee"></span></sc-for>
-          <div aria-hidden="true" style="position: absolute; left: {{pos}}; top: 0; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; background: #15191d; display: flex; align-items: center; justify-content: center"><svg width="32" height="16" viewBox="0 0 32 16" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 3 8l6 6M23 2l6 6-6 6"></path></svg></div>
-          <p aria-hidden="true" style="opacity: {{hintO}}; transition: opacity 200ms; position: absolute; left: calc({{pos}} + 44px); top: -2px; margin: 0; white-space: nowrap; background: #ecedee; padding: 0 12px; line-height: 64px; height: 64px; font-weight: 600; pointer-events: none">Scroll, or drag me</p>
+          <div aria-hidden="true" style="position: absolute; left: var(--p, 0%); top: 0; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; background: #15191d; display: flex; align-items: center; justify-content: center"><svg width="32" height="16" viewBox="0 0 32 16" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 3 8l6 6M23 2l6 6-6 6"></path></svg></div>
+          <p aria-hidden="true" style="opacity: {{hintO}}; transition: opacity 200ms; position: absolute; left: calc(var(--p, 0%) + 44px); top: -2px; margin: 0; white-space: nowrap; background: #ecedee; padding: 0 12px; line-height: 64px; height: 64px; font-weight: 600; pointer-events: none">Scroll, or drag me</p>
           <input type="range" min="0" max="5" step="0.01" value="{{v}}" onInput="{{slide}}" onChange="{{slide}}" onPointerUp="{{snap}}" onKeyDown="{{keys}}" aria-label="Move through my projects" aria-valuetext="{{now}}" style="position: absolute; left: -32px; top: 0; width: calc(100% + 64px); height: 64px; margin: 0; touch-action: none">
         </div>
         <div class="stops" style="position: relative; height: 46px; margin: 0 32px; display: block"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{t.go}}" aria-pressed="{{t.on}}" style="position: absolute; left: {{t.left}}; transform: translateX({{t.shift}}); margin-left: {{t.nudge}}; white-space: nowrap; font: inherit; font-size: 17px; font-weight: {{t.w}}; color: {{t.c}}; background: transparent; border: 0; padding: 8px 0; min-height: 44px; cursor: pointer">{{t.name}}</button></sc-for></div>
@@ -211,64 +211,83 @@ class Component extends DCLogic {
   }
   // Three rows of words that behave like linked gears. Dragging one turns its neighbours the other way,
   // and once it is let go every row coasts back to its own pace.
+  // Left alone, the rows are moved by the browser itself, so a busy page can't make them stutter.
+  // This code only takes over while someone is touching them.
   roll() {
     const box = this.rollEl; if (!box) return;
-    const rows = [...box.querySelectorAll('.row')].map((el, i) => ({ el, tr: el.firstElementChild, x: 0, w: 1, v: 0, dir: i % 2 ? 1 : -1 }));
-    const measure = () => rows.forEach((q) => { q.w = q.tr.firstElementChild.getBoundingClientRect().width || 1; });
-    const pace = () => (this.rm.matches || this.state.still ? 0 : innerWidth < 700 ? 24 : 34);
-    let held = -1, id = null, lastX = 0, lastT = 0, hand = 0, over = false, prev = 0, seen = true, page = scrollY, sideways = 0;
-    measure(); rows.forEach((q) => { q.v = q.dir * pace(); q.x = -Math.random() * q.w; });
-    const ro = new ResizeObserver(measure); rows.forEach((q) => ro.observe(q.tr));
-    const frame = (t) => {
-      const dt = Math.min(0.05, (t - (prev || t)) / 1000); prev = t;
-      if (held >= 0 && t - lastT > 60) hand *= Math.exp(-dt * 14);
-      const moved = scrollY - page; page = scrollY;
-      sideways *= Math.exp(-dt * 6);
-      rows.forEach((q, i) => {
-        const free = q.dir * pace() * (over && held < 0 ? 0.35 : 1);
-        if (held >= 0) {
-          const far = Math.abs(i - held);
-          if (!far) return;
-          const want = hand * (far % 2 ? -0.8 : 0.6);
-          q.v += (want - q.v) * (1 - Math.exp(-dt * 10));
-        } else {
-          // Quick at first, then gentler as it nears its own pace, so nothing snaps.
-          q.v += (free - q.v) * (1 - Math.exp(-dt * (Math.abs(q.v - free) > 500 ? 3.2 : 1.9)));
-          if (pace()) q.x += q.dir * Math.min(14, Math.abs(moved) * 0.12);
-        }
-        q.x += q.v * dt;
-      });
-      rows.forEach((q) => { q.x = ((q.x % q.w) - q.w) % q.w; q.tr.style.transform = 'translate3d(' + q.x.toFixed(2) + 'px,0,0)'; });
-      this.rollAt = rows.map((q) => q.v);
-      this.rraf = seen ? requestAnimationFrame(frame) : 0;
+    const rows = [...box.querySelectorAll('.row')].map((el, i) => ({ el, tr: el.firstElementChild, x: 0, w: 0, v: 0, dir: i % 2 ? 1 : -1, an: null }));
+    const pace = () => (this.rm.matches || this.state.still ? 0 : innerWidth < 700 ? 24 : 34), LAPS = 5000;
+    let held = -1, id = null, lastX = 0, lastT = 0, hand = 0, prev = 0, hands = false;
+    const now = () => document.timeline.currentTime;
+    const wrap = (q) => { q.x = ((q.x % q.w) - q.w) % q.w; };
+    // How far along a row is, read from the browser's own animation.
+    const read = (q) => { if (q.an) { q.x = -(((q.an.currentTime / 1000) * 34) % q.w); wrap(q); } };
+    const set = (q) => { wrap(q); q.an.currentTime = ((LAPS * q.w - q.x) / 34) * 1000; };
+    const build = (q) => {
+      const w = q.tr.firstElementChild.getBoundingClientRect().width; if (!w || Math.abs(w - q.w) < 0.5) return;
+      const part = q.w ? (read(q), q.x / q.w) : -Math.random(); if (q.an) q.an.cancel();
+      q.w = w; q.x = part * w;
+      q.an = q.tr.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(' + -w + 'px,0,0)' }], { duration: (w / 34) * 1000, iterations: Infinity });
+      q.an.pause(); set(q);
     };
-    const wake = () => { if (!this.rraf && seen) { prev = 0; page = scrollY; this.rraf = requestAnimationFrame(frame); } };
-    new IntersectionObserver((all) => { seen = all[all.length - 1].isIntersecting; wake(); }).observe(box);
+    // Hands a row back to the browser at the speed it already has.
+    const free = (q, v) => { q.v = v; if (!v) { q.an.pause(); return; } const at = q.an.currentTime, rate = -v / 34; q.an.playbackRate = rate; q.an.startTime = now() - at / rate; };
+    const goal = (q) => q.dir * pace();
+    const frame = (t) => {
+      const dt = Math.min(0.1, (t - (prev || t)) / 1000); prev = t; let busy = held >= 0;
+      if (held >= 0 && t - lastT > 60) hand *= Math.exp(-dt * 14);
+      rows.forEach((q, i) => {
+        if (held === i) { set(q); return; }
+        const want = held >= 0 ? hand * (Math.abs(i - held) % 2 ? -0.8 : 0.6) : goal(q);
+        // Quick at first, then gentler as it nears its own pace, so nothing snaps.
+        q.v += (want - q.v) * (1 - Math.exp(-dt * (held >= 0 ? 10 : Math.abs(q.v - want) > 500 ? 3.2 : 2.2)));
+        if (held < 0 && Math.abs(q.v - want) < 0.6) q.v = want; else busy = true;
+        q.x += q.v * dt; set(q);
+      });
+      this.rollAt = rows.map((q) => q.v);
+      if (busy) this.rraf = requestAnimationFrame(frame);
+      else { hands = false; this.rraf = 0; rows.forEach((q) => free(q, goal(q))); }
+    };
+    const take = () => { if (hands) return; hands = true; prev = 0; rows.forEach((q) => { q.an.pause(); read(q); set(q); }); this.rraf = requestAnimationFrame(frame); };
+    this.rollTake = take;
+    const measure = () => { rows.forEach(build); if (!hands && rows.every((q) => q.an)) rows.forEach((q) => free(q, goal(q))); this.rollAt = rows.map((q) => q.v); };
+    measure(); const ro = new ResizeObserver(measure); rows.forEach((q) => ro.observe(q.tr.firstElementChild));
+    this.rm.addEventListener('change', take);
     const push = (i, dx, t) => { const dt = Math.max(4, t - lastT) / 1000; rows[i].x += dx; hand += (Math.max(-2600, Math.min(2600, dx / dt)) - hand) * 0.45; lastT = t; };
-    const down = (e) => {
-      if (held >= 0 || (e.pointerType === 'mouse' && e.button)) return;
-      const el = e.target.closest('.row'); if (!el) return;
-      held = rows.findIndex((q) => q.el === el); id = e.pointerId; lastX = e.clientX; lastT = performance.now(); hand = 0; rows[held].v = 0;
+    // Scrolling the page never moves the rows. A finger only takes hold of one once it clearly goes sideways.
+    let wait = null;
+    const grab = (e, el) => {
+      take(); held = rows.findIndex((q) => q.el === el); id = e.pointerId; lastX = e.clientX; lastT = performance.now(); hand = 0; rows[held].v = 0; wait = null;
       try { box.setPointerCapture(id); } catch (_) { /* the pointer has already gone */ }
       box.classList.add('on'); el.classList.add('on');
     };
-    const move = (e) => { if (held < 0 || e.pointerId !== id) return; push(held, e.clientX - lastX, performance.now()); lastX = e.clientX; };
+    const down = (e) => {
+      const el = e.target.closest('.row'); if (!el || held >= 0 || (e.pointerType === 'mouse' && e.button)) return;
+      if (e.pointerType === 'mouse') grab(e, el); else wait = { id: e.pointerId, x: e.clientX, y: e.clientY, el };
+    };
+    const move = (e) => {
+      if (wait && e.pointerId === wait.id) { const dx = Math.abs(e.clientX - wait.x), dy = Math.abs(e.clientY - wait.y); if (dx > 6 && dx > dy * 1.5) grab(e, wait.el); else if (dy > 10) wait = null; }
+      if (held < 0 || e.pointerId !== id) return; push(held, e.clientX - lastX, performance.now()); lastX = e.clientX;
+    };
     const up = (e) => {
+      // A touch first belongs to the word under it. Passing it to the whole banner isn't letting go.
+      if (e.type === 'lostpointercapture' && e.target !== box) return;
+      if (wait && e.pointerId === wait.id) wait = null;
       if (held < 0 || e.pointerId !== id) return;
       if (performance.now() - lastT > 90) hand = 0;
       rows[held].v = hand; rows[held].el.classList.remove('on'); box.classList.remove('on'); held = -1;
     };
     box.addEventListener('pointerdown', down); box.addEventListener('pointermove', move);
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((k) => box.addEventListener(k, up));
-    box.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; }); box.addEventListener('pointerleave', () => { over = false; });
     // A sideways swipe on a trackpad works like a drag.
+    let sideways = 0, scrolled = -1e9;
     box.addEventListener('wheel', (e) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      const t = performance.now(); if (Math.abs(e.deltaY) > 2) scrolled = t;
+      if (Math.abs(e.deltaX) < 4 || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 3 || t - scrolled < 250) return;
       e.preventDefault(); const j = rows.findIndex((q) => q.el === e.target.closest('.row')); if (j < 0) return;
-      sideways = sideways * 0.6 - e.deltaX * 7;
+      take(); sideways = (performance.now() - lastT > 160 ? 0 : sideways * 0.6) - e.deltaX * 7; lastT = performance.now();
       rows.forEach((q, i) => { const far = Math.abs(i - j); q.v = Math.max(-2600, Math.min(2600, sideways * (!far ? 1 : far % 2 ? -0.8 : 0.6))); });
     }, { passive: false });
-    this.rraf = requestAnimationFrame(frame);
   }
   // Opens one section, closes the others, and brings the heading of the opened one to the top of the screen.
   flip(key, id, el, always) {
@@ -323,12 +342,17 @@ class Component extends DCLogic {
     this.nraf = requestAnimationFrame(go);
   }
   componentWillUnmount() { cancelAnimationFrame(this.raf); cancelAnimationFrame(this.nraf); cancelAnimationFrame(this.rraf); clearTimeout(this.wink); this.rm && this.rm.removeEventListener('change', this.onRm); removeEventListener('resize', this.onSize); }
-  componentDidUpdate(_, prev) { if (this.rm && this.rm.matches && (!prev || prev.p !== this.state.p)) this.start(); }
+  bar() { document.documentElement.style.setProperty('--p', this.state.p * 20 + '%'); }
+  componentDidUpdate(_, prev) { this.bar(); if (this.rm && this.rm.matches && (!prev || prev.p !== this.state.p)) this.start(); }
   start() {
     cancelAnimationFrame(this.raf);
     if (!this.N) return;
     if (this.rm.matches) { this.draw(0, true); return; }
-    const loop = (t) => { if (this.el && this.el.getBoundingClientRect().bottom > 0) this.draw(t / 1000, false); this.raf = requestAnimationFrame(loop); };
+    const loop = (t) => { 
+      const low = this.el ? this.el.getBoundingClientRect().bottom : 0;
+      if (low >= innerHeight * 0.96 || low >= this.el?.clientHeight) this.left = t;
+      // Once the picture is scrolling away it only needs a moment to settle. After that it rests, which keeps the page light.
+      if (low > 0 && t - this.left < 900) this.draw(t / 1000, false); this.raf = requestAnimationFrame(loop); };
     this.raf = requestAnimationFrame(loop);
   }
   hill(x, z, t) { return Math.sin(x * 2.3 + z * 1.4 + t * 0.12) * 0.5 + Math.sin(x * 4.9 - z * 2.7 + 1.3) * 0.26 + Math.sin(x * 1.1 + z * 5.2 - t * 0.09) * 0.24; }
@@ -426,7 +450,7 @@ class Component extends DCLogic {
     return {
       copyMail: () => { navigator.clipboard ? navigator.clipboard.writeText('itscyriljacob@gmail.com').then(() => told('Copied'), () => told('Couldn’t copy')) : told('Couldn’t copy'); }, copyLabel: st.copied || 'Copy my email',
       rollRef: this.setRoll, rollText: T.map((x) => x.join(', ')).join('. ') + '.', rows: T.map((x) => ({ sets: Array(7).fill(x.map((y) => y + '\u2003\u2003').join('')) })),
-      rollToggle: () => this.setState({ still: !st.still }), rollLabel: st.still ? 'Play the moving words' : 'Pause the moving words', rollIcon: st.still ? 'M3 1l10 6-10 6z' : 'M2 1h3.5v12H2zM8.5 1H12v12H8.5z',
+      rollToggle: () => { this.setState({ still: !st.still }); this.rollTake && this.rollTake(); }, rollLabel: st.still ? 'Play the moving words' : 'Pause the moving words', rollIcon: st.still ? 'M3 1l10 6-10 6z' : 'M2 1h3.5v12H2zM8.5 1H12v12H8.5z',
       isMe: n === 0, notMe: n > 0, canvas: this.setCanvas, head: d[1], text: d[2], button: d[3], href: '#' + d[4], alt: d[5], now: d[0],
       openFromHero: (e) => { if (n > 0) { e.preventDefault(); this.setState({ used: true }); this.flip('open', d[4], d[4], true); } },
       v: p, pos: p * 20 + '%', hintO: st.used ? 0 : 1,
@@ -451,7 +475,7 @@ class Component extends DCLogic {
 start(Component);
 </script>
 <nav id="menu" aria-label="Quick menu"><div><a href="#top">Cyril Jacob</a><a href="#work">Projects</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div></nav>
-<svg id="trail" aria-hidden="true"><defs><mask id="drawn" maskUnits="userSpaceOnUse"><path fill="none" stroke="#fff" stroke-width="16"/></mask></defs><path mask="url(#drawn)" fill="none" stroke="#8d969d" stroke-linecap="round" stroke-dasharray="0 14"/><circle fill="#15191d"/></svg>
+<svg id="trail" aria-hidden="true" fill="#8d969d"></svg><i id="tip" aria-hidden="true"></i>
 <script>
 // The scroll effects. Reads and steers the component (__c) that draws the page.
 (() => {
@@ -459,7 +483,7 @@ start(Component);
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), clamp = (v) => Math.min(1, Math.max(0, v));
 
   // 1. Pinned picture: the intro stays in place while scrolling moves the bar, and the dots change with it.
-  const story = $('.story'), hero = $('.hero'), copy = $('.copy'), SEG = 5.3;
+  const story = $('.story'), hero = $('.hero'), copy = $('.copy'), range = $('input[type=range]'), SEG = 5.3;
   let len = 1, T = 0, shown = 0;
   // This height stays the same while a phone's address bar slides in and out, so the page never jumps.
   const tall = () => root.clientHeight, on = () => !calm.matches && tall() >= 520;
@@ -480,13 +504,17 @@ start(Component);
   const picture = () => {
     if (!on()) return;
     const q = clamp((scrollY + T) / len) * SEG, i = Math.min(5, Math.floor(q)), p = i + (i === 5 ? 0 : clamp((q - i - 0.3) / 0.4)), n = Math.round(p);
-    if (Math.abs(p - c.state.p) > 0.0005 && (scrollY > 4 || c.state.used)) { cancelAnimationFrame(c.nraf); c.setState({ p, used: true }); }
+    if (Math.abs(p - c.state.p) > 0.0005 && (scrollY > 4 || c.state.used)) { 
+      cancelAnimationFrame(c.nraf);
+      // Rebuild the words only when the project changes. In between, just move the bar.
+      if (c.state.used && Math.floor(p + 0.01) === Math.floor(c.state.p + 0.01) && n === Math.round(c.state.p)) { c.state.p = p; c.bar(); range.value = p; } else c.setState({ p, used: true });
+    }
     if (n !== shown) { shown = n; copy.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
   };
 
   // 2. Dotted trail: runs down the page edges and crosses over only in the gaps between sections.
-  const svg = $('#trail'), [cover, dots] = svg.querySelectorAll('path'), tip = svg.querySelector('circle');
-  let pts = [], total = 0;
+  const svg = $('#trail'), tip = $('#tip'), GAP = 14;
+  let pts = [], total = 0, dots = [], lit = 0;
   const route = () => {
     const W = root.clientWidth, box = (e) => { const r = e.getBoundingClientRect(); return { t: r.top + scrollY, b: r.bottom + scrollY, l: r.left }; };
     const S = [...document.querySelectorAll('main > section')].map(box), start = box($('.roll')).b, end = box($('footer')).t, L = S[0].l, gut = L > 60 ? L - 30 : L / 2, side = [gut, W - gut];
@@ -505,17 +533,27 @@ start(Component);
     let l = 0, low = 0;
     pts = P.map(([px, py], n) => { if (n) l += Math.hypot(px - P[n - 1][0], py - P[n - 1][1]); low = Math.max(low, py); return [px, py, l, low]; });
     total = l;
-    const d = 'M' + P.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L'), wide = W >= 700;
-    svg.setAttribute('width', W); svg.setAttribute('height', end); cover.setAttribute('d', d); dots.setAttribute('d', d);
-    dots.setAttribute('stroke-width', wide ? 5 : 4); tip.setAttribute('r', wide ? 6 : 5); cover.style.strokeDasharray = total + 1;
+    svg.setAttribute('width', W); svg.setAttribute('height', Math.ceil(end));
+    // One small circle for each dot, so drawing the next one repaints only that spot.
+    const count = Math.floor(total / GAP), size = W >= 700 ? 2.5 : 2; let n = 1;
+    while (dots.length < count) { const e = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); svg.append(e); dots.push(e); }
+    while (dots.length > count) dots.pop().remove();
+    lit = Math.min(lit, count);
+    dots.forEach((e, k) => {
+      const at = k * GAP; while (n < pts.length - 1 && pts[n][2] < at) n++;
+      const a = pts[n - 1], b = pts[n], f = b[2] > a[2] ? (at - a[2]) / (b[2] - a[2]) : 0;
+      e.setAttribute('cx', (a[0] + (b[0] - a[0]) * f).toFixed(1)); e.setAttribute('cy', (a[1] + (b[1] - a[1]) * f).toFixed(1)); e.setAttribute('r', size);
+    });
     trail();
   };
   let drawn = 0, aim = 0, traf = 0, before = 0;
   const paint = () => {
-    cover.style.strokeDashoffset = total - drawn;
+    const want = Math.min(dots.length, Math.ceil(drawn / GAP));
+    while (lit < want) dots[lit++].classList.add('on');
+    while (lit > want) dots[--lit].classList.remove('on');
     let n = pts.findIndex((q) => q[2] >= drawn); if (n < 0) n = pts.length - 1;
     const b = pts[n], a = pts[n - 1] || b, f = b[2] > a[2] ? (drawn - a[2]) / (b[2] - a[2]) : 0;
-    tip.setAttribute('cx', a[0] + (b[0] - a[0]) * f); tip.setAttribute('cy', a[1] + (b[1] - a[1]) * f);
+tip.style.transform = 'translate3d(' + (a[0] + (b[0] - a[0]) * f) + 'px,' + (a[1] + (b[1] - a[1]) * f) + 'px,0)';
   };
   // The tip hurries after the scroll position, so it travels across the gaps rather than jumping.
   const chase = (t) => {
