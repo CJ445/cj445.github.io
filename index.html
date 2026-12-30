@@ -78,6 +78,7 @@ input[type=range]:focus-visible{outline:2px solid #15191d;outline-offset:2px;bor
                 <sc-if value="{{p.demo}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0"><a href="{{p.demo}}" style="font-weight: 600">Open the live demo</a></p></sc-if>
               </div>
               <sc-if value="{{p.isSat}}" hint-placeholder-val="{{ false }}"><figure style="margin: 0; flex: 1.3 1 460px; min-width: 0"><img src="/img/satellite.jpg" alt="The same street in three crops: super-resolved output, high-resolution reference and low-resolution input" loading="lazy" style="width: 100%; display: block"><figcaption style="margin-top: 10px; font-size: 16px; color: #3b434a">Our output (SR), the reference (HR) and the original input (LR).</figcaption></figure></sc-if>
+              <sc-if value="{{p.isAuto}}" hint-placeholder-val="{{ false }}"><figure style="margin: 0; flex: 1.3 1 460px; min-width: 0"><video class="ap" src="/img/inference-autopilot.mp4" poster="/img/inference-autopilot.png" width="788" height="496" muted loop playsinline controls preload="none" aria-label="Recording of Inference Autopilot in a simulated failure. The model stops answering, the cause is found, a restart is approved, and every check passes, ending in Incident resolved" style="width: 100%; height: auto; aspect-ratio: 788 / 496; display: block; background: #0a0d10"></video><figcaption style="margin-top: 10px; font-size: 16px; color: #3b434a">A practice run in the app: the model stops answering, I approve the repair, and it checks that the fix worked.</figcaption></figure></sc-if>
               <sc-if value="{{p.isHeat}}" hint-placeholder-val="{{ false }}"><figure style="margin: 0; flex: 1.3 1 460px; min-width: 0"><img src="/img/thermal-panels.jpg" alt="Six panels for one coastline: colour, panchromatic, low-resolution thermal, ground truth, super-resolved thermal and the temperature error" loading="lazy" style="width: 100%; display: block"><figcaption style="margin-top: 10px; font-size: 16px; color: #3b434a">One test scene, from the inputs to the sharpened result and its error map.</figcaption></figure></sc-if>
             </div>
             <sc-if value="{{p.isSat}}" hint-placeholder-val="{{ false }}">
@@ -282,9 +283,9 @@ class Component extends DCLogic {
     const jump = (i) => this.setState({ p: i, used: true });
     const fold = (open) => ({ open, rows: open ? '1fr' : '0fr', vis: open ? 'visible' : 'hidden', turn: open ? '45deg' : '0deg', dot: open ? '#15191d' : 'transparent', dotInk: open ? '#ffffff' : '#15191d' });
     const P = [
-      { id: 'auto', title: 'Inference Autopilot', line: 'Helps failing AI services recover', intro: 'When an AI service goes wrong, someone has to work out why, choose a fix and check that it worked. Inference Autopilot does the detective work and keeps a person in charge of every repair.', points: ['Watches real GPU telemetry, logs, metrics and health checks.', 'Finds the cause with clear, repeatable rules instead of guesswork.', 'Suggests a repair within set safety limits, and waits for approval.', 'Checks afterwards that the fix really worked, and keeps a record of every step.'], tools: 'Python, Rust, vLLM and Docker', code: 'https://github.com/CJ445/inference-autopilot' },
       { id: 'sat', isSat: true, title: 'Satellite super-resolution', line: 'Two blurry photos become one sharp one', intro: 'Two low-resolution captures of the same place each hold detail the other is missing. As team lead for ISRO’s Bharatiya Antariksh Hackathon, I worked on fusing them into one clear image.', points: ['Compared two very different models on the same task before choosing one.', 'Designed a training loss that rewards crisp edges, not only good scores.', 'Built a second model to judge image quality when there’s no perfect version to compare with.'], tools: 'PyTorch, SwinIR, HighRes-Net, Optuna, ViT, ResNet-50 and GeoTIFF' },
       { id: 'heat', isHeat: true, title: 'Heat images from space', line: 'Sharper thermal pictures that stay honest', intro: 'Thermal satellite images are usually much blurrier than ordinary ones. This model borrows sharp outlines from the ordinary image, while a physics rule stops it from inventing temperatures.', points: ['Learns without needing high-resolution thermal examples, which rarely exist.', 'Uses Planck’s law to keep every temperature believable.', 'Made small enough to run on an NVIDIA Jetson, a computer the size of a hand.', 'Reached the Smart India Hackathon 2025 Grand Finale on the ISRO track. The paper is published at IEEE ICECA 2026.'], tools: 'PyTorch, ResUNet, FiLM fusion, RasterIO, Landsat 8 and NVIDIA Jetson' },
+      { id: 'auto', isAuto: true, title: 'Inference Autopilot', line: 'Helps failing AI services recover', intro: 'When an AI service goes wrong, someone has to work out why, choose a fix and check that it worked. Inference Autopilot does the detective work and keeps a person in charge of every repair.', points: ['Watches real GPU telemetry, logs, metrics and health checks.', 'Finds the cause with clear, repeatable rules instead of guesswork.', 'Suggests a repair within set safety limits, and waits for approval.', 'Checks afterwards that the fix really worked, and keeps a record of every step.'], tools: 'Python, Rust, vLLM and Docker', code: 'https://github.com/CJ445/inference-autopilot' },
       { id: 'search', title: 'Visual search', line: 'Find a picture by describing it', intro: 'Type what you remember, or show a similar photo, and the search finds pictures that match the meaning. My team of three built it in Intel’s Unnati industrial training programme.', points: ['Places words and images in the same space, so they can be compared directly.', 'Indexes a large collection so that results come back quickly.', 'Works from either a sentence or a sample picture.'], tools: 'Python, Streamlit, ChromaDB, vision-language models and Docker', code: 'https://github.com/CJ445/Intel-Unnati-VLM' },
       { id: 'iot', title: 'IoT fleet management', line: 'Many small computers, one place to care for them', intro: 'Looking after one device is easy. Looking after a hundred, spread across different places, needs a system. This platform is designed to update, watch and control a whole fleet of Raspberry Pis from one place.', points: ['Sends updates over the air, and undoes them if something goes wrong.', 'Shows the health of every device as it changes.', 'Sends commands to devices from anywhere.'], tools: 'Docker, PostgreSQL, MongoDB, Redis, MQTT and REST APIs', code: 'https://github.com/cj445/IoT-Fleet-Management' },
       { id: 'cctv', title: 'Campus occupancy analytics', line: 'Understanding how busy a place is', intro: 'Live campus cameras, turned into a clear picture of how many people are on each floor. It was built during my time at Karunya Innovation and Design Studio.', points: ['Follows people across several live camera feeds and counts them in and out.', 'Lets cameras be added or removed while everything keeps running.', 'Streams events into a database that powers live dashboards.'], tools: 'NVIDIA DeepStream, Kafka, PostgreSQL, Grafana and Docker' },
@@ -325,5 +326,21 @@ start(Component);
 </script>
 <noscript><p style="font:19px/1.5 sans-serif;padding:24px">This page needs JavaScript. You can read <a href="/agent.md">the plain text version</a> or email itscyriljacob@gmail.com.</p></noscript>
 <script data-goatcounter="https://cj445.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+// Plays the Inference Autopilot recording only while it is on screen, and never for people who prefer less motion.
+(() => {
+  const v = document.querySelector('video.ap');
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  v.muted = true;
+  let seen = false;
+  new IntersectionObserver((all) => {
+    const e = all[all.length - 1];
+    const now = e.isIntersecting && e.intersectionRatio > 0.4;
+    if (now && !seen) v.play().catch(() => {});
+    if (!now && seen) v.pause();
+    seen = now;
+  }, { threshold: [0, 0.4, 0.6] }).observe(v);
+})();
+</script>
 </body>
 </html>
