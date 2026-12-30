@@ -99,7 +99,7 @@ export const buildAgentMarkdown = (): string => {
   add(
     '## Publications',
     '',
-    ...publications.map((p) => `- ${p.title}. ${p.venue} (${p.status})`),
+    ...publications.map((p) => `- [${p.title}](${p.href}). ${p.venue} (${p.status})`),
     '',
     '## Certifications',
     '',

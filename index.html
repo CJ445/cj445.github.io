@@ -4,17 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cyril Jacob, software engineer</title>
-<meta name="description" content="Cyril Jacob is a software engineer working across backend, cloud and AI. See his projects, resume and contact details.">
+<meta name="description" content="Software engineer in backend, cloud and AI, graduating in 2027. 4th nationally at ISRO’s hackathon and published at IEEE ICECA 2026.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/cyril.jpg">
 <link rel="canonical" href="https://cj445.github.io/">
 <link rel="alternate" type="text/markdown" href="/agent.md" title="The whole portfolio as one plain text file">
 <meta name="theme-color" content="#ecedee">
 <meta property="og:title" content="Cyril Jacob, software engineer">
-<meta property="og:description" content="Cyril Jacob is a software engineer working across backend, cloud and AI. See his projects, resume and contact details.">
+<meta property="og:description" content="Software engineer in backend, cloud and AI, graduating in 2027. 4th nationally at ISRO’s hackathon and published at IEEE ICECA 2026.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cj445.github.io/">
-<meta property="og:image" content="https://cj445.github.io/cyril.jpg">
+<meta property="og:image" content="https://cj445.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyril Jacob, software engineer, beside his portrait drawn in dots">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <style>
@@ -26,7 +30,7 @@ input[type=range]:active{cursor:grabbing}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:64px;border-radius:50%;background:transparent}
 input[type=range]::-moz-range-thumb{width:64px;height:64px;border:0;border-radius:50%;background:transparent}
 input[type=range]:focus-visible{outline:2px solid #15191d;outline-offset:2px;border-radius:32px}
-.hero{height:clamp(660px,100vh,880px);height:clamp(660px,100svh,880px)}.copy{max-width:430px}.now{display:none}
+.hero{height:clamp(660px,100vh,880px);height:clamp(660px,100svh,880px)}.copy{max-width:480px}.copy p{text-wrap:pretty}.now{display:none}
 .shots{grid-template-columns:minmax(0,1fr)}@media(min-width:640px){.shots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1099px){.hero{height:clamp(730px,100vh,900px);height:clamp(730px,100svh,900px)}.copy{max-width:none}.stops{display:none!important}.now{display:flex}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -38,6 +42,11 @@ input[type=range]:focus-visible{outline:2px solid #15191d;outline-offset:2px;bor
 .row{border-bottom:1px solid #c3c8cc;padding:11px 0;color:#3b434a;transition:color 250ms}.rows.on .row{color:#6b747b}.rows.on .row.on{color:#15191d}
 .track{display:flex;width:max-content;will-change:transform;white-space:pre;font-size:clamp(16px,1.5vw,19px);line-height:1.4}
 .hold{position:absolute;right:clamp(8px,3vw,44px);top:100%;width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+@media(max-width:349px){.hero{height:870px!important}}@media(max-width:299px){.hero{height:960px!important}#menu a:first-child{display:none}}
+.act{font-weight:600;padding:12px 0;white-space:nowrap}@media(max-width:480px){.acts{column-gap:14px!important}.acts a:first-child{padding:12px 18px!important;font-size:17px!important}.act{font-size:17px}.proof{font-size:16px!important}}main>section{scroll-margin-top:76px}footer a:focus-visible,footer button:focus-visible{outline-color:#fff}
+#menu{position:fixed;left:0;right:0;top:0;z-index:5;background:#ecedee;border-bottom:1px solid #c3c8cc;transform:translateY(-100%);visibility:hidden;transition:transform 260ms cubic-bezier(.2,.7,.2,1),visibility 260ms;font:400 clamp(15px,4.2vw,18px)/1.5 'Hanken Grotesk',sans-serif}
+#menu div{max-width:1360px;margin:0 auto;box-sizing:border-box;padding:8px clamp(20px,4vw,56px);display:flex;gap:clamp(12px,3vw,30px)}#menu a{padding:9px 0}#menu a:first-child{margin-right:auto;font-weight:600;text-decoration:none}
+html.menu #menu{transform:none;visibility:visible}.bar{transition:top 260ms cubic-bezier(.2,.7,.2,1)}html.menu .bar:has(button[aria-expanded=true]){top:61px}
 html.pin .hero{position:sticky!important;top:var(--t,0px)}
 #trail{position:absolute;left:0;top:0;z-index:1;pointer-events:none}body{position:relative}
 @keyframes point{from{opacity:0;transform:translateY(10px)}}
@@ -56,7 +65,8 @@ html.pin .hero{position:sticky!important;top:var(--t,0px)}
       <div class="copy" aria-live="polite" style="margin-top: auto; padding-bottom: 30px">
         <h1 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.5vw, 60px); line-height: 1.03; letter-spacing: -0.04em; text-wrap: balance">{{head}}</h1>
         <p style="margin: 18px 0 0; font-size: 20px; color: #3b434a">{{text}}</p>
-        <p style="margin: 20px 0 0; pointer-events: auto"><a href="{{href}}" onClick="{{openFromHero}}" style="display: inline-block; background: #15191d; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 18px; padding: 13px 24px; border-radius: 28px">{{button}}</a></p>
+        <sc-if value="{{isMe}}" hint-placeholder-val="{{ true }}"><p class="proof" style="margin: 12px 0 0; font-size: 17px; line-height: 1.45; color: #15191d; font-weight: 500">4th nationally at ISRO’s hackathon. Published at IEEE ICECA 2026. A year with a US company.</p></sc-if>
+        <p class="acts" style="margin: 20px 0 0; pointer-events: auto; display: flex; flex-wrap: wrap; gap: 6px clamp(16px, 2vw, 26px); align-items: center"><a href="{{href}}" onClick="{{openFromHero}}" style="display: inline-block; background: #15191d; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 18px; padding: 13px 24px; border-radius: 28px">{{button}}</a><sc-if value="{{isMe}}" hint-placeholder-val="{{ true }}"><a href="/Cyril_Jacob_Resume.pdf" class="act">Resume</a></sc-if><sc-if value="{{isMe}}" hint-placeholder-val="{{ true }}"><a href="mailto:itscyriljacob@gmail.com" class="act">Email me</a></sc-if><sc-if value="{{notMe}}" hint-placeholder-val="{{ false }}"><a href="#work" class="act">Skip to projects</a></sc-if></p>
       </div>
       <div style="pointer-events: auto">
         <div style="position: relative; height: 64px; margin: 0 32px">
@@ -91,8 +101,11 @@ html.pin .hero{position:sticky!important;top:var(--t,0px)}
               <div style="flex: 1 1 380px; min-width: 0">
                 <p style="margin: 0; font-size: 22px; line-height: 1.45">{{p.intro}}</p>
                 <ul style="margin: 24px 0 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 12px; color: #3b434a"><sc-for list="{{p.points}}" as="x" hint-placeholder-count="3"><li>{{x}}</li></sc-for></ul>
-                <p style="margin: 24px 0 0"><strong style="font-weight: 600">Built with</strong> {{p.tools}}</p>
+                <sc-if value="{{p.result}}" hint-placeholder-val="{{ true }}"><p style="margin: 26px 0 0; padding: 16px 0 0; border-top: 1px solid #c3c8cc"><strong style="font-weight: 600">Result</strong> {{p.result}}</p></sc-if>
+                <sc-if value="{{p.role}}" hint-placeholder-val="{{ true }}"><p style="margin: 14px 0 0"><strong style="font-weight: 600">My part</strong> {{p.role}}</p></sc-if>
+                <p style="margin: 14px 0 0"><strong style="font-weight: 600">Built with</strong> {{p.tools}}</p>
                 <sc-if value="{{p.code}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0"><a href="{{p.code}}" target="_blank" rel="noopener" style="font-weight: 600">See the code on GitHub</a></p></sc-if>
+                <sc-if value="{{p.paper}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0"><a href="{{p.paper}}" target="_blank" rel="noopener" style="font-weight: 600">Read the paper on IEEE Xplore</a></p></sc-if>
                 <sc-if value="{{p.demo}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0"><a href="{{p.demo}}" style="font-weight: 600">Open the live demo</a></p></sc-if>
               </div>
               <sc-if value="{{p.isSat}}" hint-placeholder-val="{{ false }}"><figure style="margin: 0; flex: 1.3 1 460px; min-width: 0"><img src="/img/satellite.jpg" alt="The same street in three crops: super-resolved output, high-resolution reference and low-resolution input" loading="lazy" style="width: 100%; display: block"><figcaption style="margin-top: 10px; font-size: 16px; color: #3b434a">Our output (SR), the reference (HR) and the original input (LR).</figcaption></figure></sc-if>
@@ -136,18 +149,18 @@ html.pin .hero{position:sticky!important;top:var(--t,0px)}
 
     <section id="resume">
       <h2 style="margin: 0 0 12px; font-weight: 500; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.04em">Resume</h2>
-      <p style="margin: 0 0 24px"><a href="/Cyril_Jacob_Resume.pdf" style="font-weight: 600; display: inline-block; padding: 10px 0">Download my resume (PDF)</a></p>
       <p style="margin: 0 0 36px; color: #3b434a">Everything else, one section at a time.</p>
+      <p style="margin: -20px 0 28px"><a href="/Cyril_Jacob_Resume.pdf" style="font-weight: 600; display: inline-block; padding: 10px 0">Download my resume (PDF)</a></p>
       <sc-for list="{{resume}}" as="p" hint-placeholder-count="6">
         <article id="{{p.id}}" style="border-top: 1px solid #15191d">
           <h3 class="bar" style="margin: 0; font: inherit"><button type="button" onClick="{{p.toggle}}" aria-expanded="{{p.open}}" style="font: inherit; color: inherit; text-align: left; width: 100%; background: transparent; border: 0; padding: 20px 0; cursor: pointer; display: flex; gap: 24px; align-items: center"><span style="flex: 1; min-width: 0; font-weight: 500; font-size: clamp(23px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -0.025em">{{p.title}}</span><span aria-hidden="true" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; transform: rotate({{p.turn}}); transition: transform 350ms"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v14M3 10h14"></path></svg></span></button></h3>
-          <div style="display: grid; grid-template-rows: {{p.rows}}; visibility: {{p.vis}}; transition: grid-template-rows 450ms cubic-bezier(.3,0,.1,1), visibility 450ms"><div style="overflow: hidden; min-height: 0"><div style="padding: 4px 0 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 30px 64px"><sc-for list="{{p.items}}" as="x" hint-placeholder-count="3"><div><p style="margin: 0; font-weight: 600; font-size: 21px; line-height: 1.3">{{x.t}}</p><p style="margin: 6px 0 0; color: #3b434a">{{x.s}}</p><sc-if value="{{x.href}}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0"><a href="{{x.href}}" target="_blank" rel="noopener">Read it on Medium</a></p></sc-if></div></sc-for></div></div></div>
+          <div style="display: grid; grid-template-rows: {{p.rows}}; visibility: {{p.vis}}; transition: grid-template-rows 450ms cubic-bezier(.3,0,.1,1), visibility 450ms"><div style="overflow: hidden; min-height: 0"><div style="padding: 4px 0 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 30px 64px"><sc-for list="{{p.items}}" as="x" hint-placeholder-count="3"><div><p style="margin: 0; font-weight: 600; font-size: 21px; line-height: 1.3"><sc-if value="{{x.href}}" hint-placeholder-val="{{ false }}"><a href="{{x.href}}" target="_blank" rel="noopener">{{x.t}}</a></sc-if><sc-if value="{{x.plain}}" hint-placeholder-val="{{ true }}">{{x.t}}</sc-if></p><p style="margin: 6px 0 0; color: #3b434a">{{x.s}}</p><sc-if value="{{x.href}}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0"><a href="{{x.href}}" target="_blank" rel="noopener">{{x.where}}</a></p></sc-if></div></sc-for></div></div></div>
         </article>
       </sc-for>
       <div style="border-top: 1px solid #15191d"></div>
     </section>
   </main>
-  <footer id="contact" style="background: #15191d; color: #ffffff"><div style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 80px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: flex-end"><div style="flex: 1 1 520px; min-width: 0"><p style="margin: 0 0 10px; font-size: 21px; color: #c9d0d5">I'm looking for a software engineering team in backend, cloud or AI.</p><a href="mailto:itscyriljacob@gmail.com" style="color: #ffffff; font-weight: 500; font-size: clamp(24px, 4.4vw, 58px); letter-spacing: -0.035em; overflow-wrap: anywhere">itscyriljacob@gmail.com</a></div><a href="https://github.com/cj445" target="_blank" rel="noopener" style="color: #ffffff; padding: 8px 0">GitHub</a><a href="https://www.linkedin.com/in/thecyriljacob/" target="_blank" rel="noopener" style="color: #ffffff; padding: 8px 0">LinkedIn</a><a href="https://medium.com/@thecyriljacob" target="_blank" rel="noopener" style="color: #ffffff; padding: 8px 0">Medium</a></div></footer>
+  <footer id="contact" style="background: #15191d; color: #ffffff"><div style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 80px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: flex-end"><div style="flex: 1 1 520px; min-width: 0"><p style="margin: 0 0 10px; font-size: 21px; color: #c9d0d5">I’m looking for software engineering roles in backend, cloud and AI. I graduate in 2027 and I’m based in New Delhi.</p><a href="mailto:itscyriljacob@gmail.com" style="color: #ffffff; font-weight: 500; font-size: clamp(24px, 4.4vw, 58px); letter-spacing: -0.035em; overflow-wrap: anywhere">itscyriljacob@gmail.com</a><p style="margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center"><button type="button" class="copy-mail" onClick="{{copyMail}}" style="font: inherit; font-weight: 600; font-size: 18px; color: #15191d; background: #ffffff; border: 0; border-radius: 28px; padding: 13px 24px; min-width: 176px; cursor: pointer"><span aria-live="polite">{{copyLabel}}</span></button><a href="/Cyril_Jacob_Resume.pdf" style="color: #ffffff; font-weight: 600; padding: 10px 0">Download my resume</a></p></div><a href="https://github.com/cj445" target="_blank" rel="noopener" style="color: #ffffff; padding: 8px 0">GitHub</a><a href="https://www.linkedin.com/in/thecyriljacob/" target="_blank" rel="noopener" style="color: #ffffff; padding: 8px 0">LinkedIn</a><a href="https://medium.com/@thecyriljacob" target="_blank" rel="noopener" style="color: #ffffff; padding: 8px 0">Medium</a></div></footer>
 </div></template>
 <script>
 // Tiny renderer: fills the page template from the component's values and updates only what changed.
@@ -179,7 +192,7 @@ function start(C){
 
 
 class Component extends DCLogic {
-  state = { p: 0, used: false, open: '', cv: 'work', still: false };
+  state = { p: 0, used: false, open: '', cv: 'work', still: false, copied: '' };
   mx = -9999; my = -9999; at = 0;
   setCanvas = (el) => { this.el = el; };
   setRoll = (el) => { this.rollEl = el; };
@@ -266,9 +279,9 @@ class Component extends DCLogic {
   }
   // The page changes height while sections open and close, so the position is worked out again on every frame.
   glide(a) {
-    cancelAnimationFrame(this.gl);
+    cancelAnimationFrame(this.gl); this.gliding = true;
     const root = document.documentElement, from = a.getBoundingClientRect().top, t0 = performance.now(), ms = this.rm && this.rm.matches ? 0 : 520;
-    const stop = () => { cancelAnimationFrame(this.gl); root.style.overflowAnchor = ''; ['wheel', 'touchstart', 'keydown'].forEach((k) => removeEventListener(k, stop)); };
+    const stop = () => { cancelAnimationFrame(this.gl); this.gliding = false; root.style.overflowAnchor = ''; ['wheel', 'touchstart', 'keydown'].forEach((k) => removeEventListener(k, stop)); };
     root.style.overflowAnchor = 'none';
     ['wheel', 'touchstart', 'keydown'].forEach((k) => addEventListener(k, stop, { passive: true }));
     const step = (t) => {
@@ -378,7 +391,7 @@ class Component extends DCLogic {
   renderVals() {
     const st = this.state, p = st.p, n = Math.round(p);
     const D = [
-      ['Me', 'I turn noise into something useful.', 'I’m Cyril, a software engineer. Blurry images, scattered data, failing systems: I work out what’s really there, then build something that lasts.', 'See all my projects', 'work', 'A portrait of Cyril Jacob drawn in dots'],
+      ['Me', 'I turn noise into something useful.', 'I’m Cyril, a software engineer graduating in 2027. I’m looking for roles in backend, cloud and AI.', 'See my projects', 'work', 'A portrait of Cyril Jacob drawn in dots'],
       ['Satellite images', 'Clearer pictures from space.', 'Two blurry satellite photos of the same place, combined into one sharp image.', 'Open this project', 'sat', 'Dots forming a landscape of hills'],
       ['Heat images', 'Seeing heat from above.', 'The same landscape, read by temperature. My research sharpens heat images without making anything up.', 'Open this project', 'heat', 'The same landscape in colours from cool purple to warm yellow'],
       ['Picture search', 'Describe it, and find it.', 'Similar pictures sit close together, so a sentence in your own words can lead you to the right one.', 'Open this project', 'search', 'Dots gathered into groups'],
@@ -389,17 +402,17 @@ class Component extends DCLogic {
     const jump = (i) => this.setState({ p: i, used: true });
     const fold = (open) => ({ open, rows: open ? '1fr' : '0fr', vis: open ? 'visible' : 'hidden', turn: open ? '45deg' : '0deg', dot: open ? '#15191d' : 'transparent', dotInk: open ? '#ffffff' : '#15191d' });
     const P = [
-      { id: 'sat', isSat: true, title: 'Satellite super-resolution', line: 'Two blurry photos become one sharp one', intro: 'Two low-resolution captures of the same place each hold detail the other is missing. As team lead for ISRO’s Bharatiya Antariksh Hackathon, I worked on fusing them into one clear image.', points: ['Compared two very different models on the same task before choosing one.', 'Designed a training loss that rewards crisp edges, not only good scores.', 'Built a second model to judge image quality when there’s no perfect version to compare with.'], tools: 'PyTorch, SwinIR, HighRes-Net, Optuna, ViT, ResNet-50 and GeoTIFF' },
-      { id: 'heat', isHeat: true, title: 'Heat images from space', line: 'Sharper thermal pictures that stay honest', intro: 'Thermal satellite images are usually much blurrier than ordinary ones. This model borrows sharp outlines from the ordinary image, while a physics rule stops it from inventing temperatures.', points: ['Learns without needing high-resolution thermal examples, which rarely exist.', 'Uses Planck’s law to keep every temperature believable.', 'Made small enough to run on an NVIDIA Jetson, a computer the size of a hand.', 'Reached the Smart India Hackathon 2025 Grand Finale on the ISRO track. The paper is published at IEEE ICECA 2026.'], tools: 'PyTorch, ResUNet, FiLM fusion, RasterIO, Landsat 8 and NVIDIA Jetson' },
-      { id: 'auto', isAuto: true, title: 'Inference Autopilot', line: 'Helps failing AI services recover', intro: 'When an AI service goes wrong, someone has to work out why, choose a fix and check that it worked. Inference Autopilot does the detective work and keeps a person in charge of every repair.', points: ['Watches real GPU telemetry, logs, metrics and health checks.', 'Finds the cause with clear, repeatable rules instead of guesswork.', 'Suggests a repair within set safety limits, and waits for approval.', 'Checks afterwards that the fix really worked, and keeps a record of every step.'], tools: 'Python, Rust, vLLM and Docker', code: 'https://github.com/CJ445/inference-autopilot' },
-      { id: 'search', title: 'Visual search', line: 'Find a picture by describing it', intro: 'Type what you remember, or show a similar photo, and the search finds pictures that match the meaning. My team of three built it in Intel’s Unnati industrial training programme.', points: ['Places words and images in the same space, so they can be compared directly.', 'Indexes a large collection so that results come back quickly.', 'Works from either a sentence or a sample picture.'], tools: 'Python, Streamlit, ChromaDB, vision-language models and Docker', code: 'https://github.com/CJ445/Intel-Unnati-VLM' },
-      { id: 'iot', title: 'IoT fleet management', line: 'Many small computers, one place to care for them', intro: 'Looking after one device is easy. Looking after a hundred, spread across different places, needs a system. This platform is designed to update, watch and control a whole fleet of Raspberry Pis from one place.', points: ['Sends updates over the air, and undoes them if something goes wrong.', 'Shows the health of every device as it changes.', 'Sends commands to devices from anywhere.'], tools: 'Docker, PostgreSQL, MongoDB, Redis, MQTT and REST APIs', code: 'https://github.com/cj445/IoT-Fleet-Management' },
-      { id: 'cctv', title: 'Campus occupancy analytics', line: 'Understanding how busy a place is', intro: 'Live campus cameras, turned into a clear picture of how many people are on each floor. It was built during my time at Karunya Innovation and Design Studio.', points: ['Follows people across several live camera feeds and counts them in and out.', 'Lets cameras be added or removed while everything keeps running.', 'Streams events into a database that powers live dashboards.'], tools: 'NVIDIA DeepStream, Kafka, PostgreSQL, Grafana and Docker' },
-      { id: 'demo', title: 'Object detection in your browser', line: 'A live demo you can try right now', intro: 'Point your camera at something, or use the sample photo, and watch objects get named as they appear. Everything runs on your own device, so no picture ever leaves it.', points: ['Runs a full detection model inside the web page, with no server behind it.', 'Lets you switch between a precise model and a smaller, compressed one to compare speed.'], tools: 'YOLOv8n, ONNX Runtime Web, WebGPU and TypeScript', demo: '/demo/' }
+      { id: 'sat', result: 'Scored 41.45 dB PSNR and 0.97 SSIM on ISRO’s official test set. We placed 4th in a field of 8,744 teams.', role: 'I led a team of three.', isSat: true, title: 'Satellite super-resolution', line: 'Two blurry photos become one sharp one', intro: 'Two low-resolution captures of the same place each hold detail the other is missing. As team lead for ISRO’s Bharatiya Antariksh Hackathon, I worked on fusing them into one clear image.', points: ['Compared two very different models on the same task before choosing one.', 'Designed a training loss that rewards crisp edges, not only good scores.', 'Built a second model to judge image quality when there’s no perfect version to compare with.'], tools: 'PyTorch, SwinIR, HighRes-Net, Optuna, ViT, ResNet-50 and GeoTIFF' },
+      { id: 'heat', paper: 'https://ieeexplore.ieee.org/document/11790201/', result: 'On the scene shown here, it doubled the detail with a temperature error of 0.26 kelvin. The project reached the top 5 on its track.', isHeat: true, title: 'Heat images from space', line: 'Sharper thermal pictures that stay honest', intro: 'Thermal satellite images are usually much blurrier than ordinary ones. This model borrows sharp outlines from the ordinary image, while a physics rule stops it from inventing temperatures.', points: ['Learns without needing high-resolution thermal examples, which rarely exist.', 'Uses Planck’s law to keep every temperature believable.', 'Made small enough to run on an NVIDIA Jetson, a computer the size of a hand.', 'Reached the Smart India Hackathon 2025 Grand Finale on the ISRO track. The paper is published at IEEE ICECA 2026.'], tools: 'PyTorch, ResUNet, FiLM fusion, RasterIO, Landsat 8 and NVIDIA Jetson' },
+      { id: 'auto', result: 'With a real model on a real GPU, it noticed the failure in about 10 seconds. About a minute after approval, it had confirmed the recovery.', role: 'I designed and built it myself, and it’s open source.', isAuto: true, title: 'Inference Autopilot', line: 'Helps failing AI services recover', intro: 'When an AI service goes wrong, someone has to work out why, choose a fix and check that it worked. Inference Autopilot does the detective work and keeps a person in charge of every repair.', points: ['Watches real GPU telemetry, logs, metrics and health checks.', 'Finds the cause with clear, repeatable rules instead of guesswork.', 'Suggests a repair within set safety limits, and waits for approval.', 'Checks afterwards that the fix really worked, and keeps a record of every step.'], tools: 'Python, Rust, vLLM and Docker', code: 'https://github.com/CJ445/inference-autopilot' },
+      { id: 'search', role: 'Built in a team of three.', title: 'Visual search', line: 'Find a picture by describing it', intro: 'Type what you remember, or show a similar photo, and the search finds pictures that match the meaning. My team of three built it in Intel’s Unnati industrial training programme.', points: ['Places words and images in the same space, so they can be compared directly.', 'Indexes a large collection so that results come back quickly.', 'Works from either a sentence or a sample picture.'], tools: 'Python, Streamlit, ChromaDB, vision-language models and Docker', code: 'https://github.com/CJ445/Intel-Unnati-VLM' },
+      { id: 'iot', result: 'Designed for fleets of 100 or more devices, with updates that undo themselves when they fail.', title: 'IoT fleet management', line: 'Many small computers, one place to care for them', intro: 'Looking after one device is easy. Looking after a hundred, spread across different places, needs a system. This platform is designed to update, watch and control a whole fleet of Raspberry Pis from one place.', points: ['Sends updates over the air, and undoes them if something goes wrong.', 'Shows the health of every device as it changes.', 'Sends commands to devices from anywhere.'], tools: 'Docker, PostgreSQL, MongoDB, Redis, MQTT and REST APIs', code: 'https://github.com/cj445/IoT-Fleet-Management' },
+      { id: 'cctv', result: 'Live video went from 15 to 21 frames a second, and the detection models answered with 60% less delay.', role: 'I tuned the video pipeline and the detection models.', title: 'Campus occupancy analytics', line: 'Understanding how busy a place is', intro: 'Live campus cameras, turned into a clear picture of how many people are on each floor. It was built during my time at Karunya Innovation and Design Studio.', points: ['Follows people across several live camera feeds and counts them in and out.', 'Lets cameras be added or removed while everything keeps running.', 'Streams events into a database that powers live dashboards.'], tools: 'NVIDIA DeepStream, Kafka, PostgreSQL, Grafana and Docker' },
+      { id: 'demo', result: 'The compressed model is 3.5 MB, down from 12.7 MB.', title: 'Object detection in your browser', line: 'A live demo you can try right now', intro: 'Point your camera at something, or use the sample photo, and watch objects get named as they appear. Everything runs on your own device, so no picture ever leaves it.', points: ['Runs a full detection model inside the web page, with no server behind it.', 'Lets you switch between a precise model and a smaller, compressed one to compare speed.'], tools: 'YOLOv8n, ONNX Runtime Web, WebGPU and TypeScript', demo: '/demo/' }
     ];
     const C = [
-      { id: 'work', title: 'Experience', items: [['Software Engineering Intern, Graceful Management Systems', 'Remote, 2025. Automated Ubuntu server setup, built Azure DevOps delivery pipelines, deployed containerized microservices, and designed the data schemas for a retrieval-based AI application.'], ['Computer Vision Engineer (Trainee), Karunya Innovation and Design Studio', 'Coimbatore, July to December 2024. Ran live CCTV analytics with NVIDIA DeepStream and made YOLOv8 and Mask R-CNN faster with TensorRT.'], ['Industrial Trainee, Intel Unnati Program', '2025. Built a visual search engine with a team of three, guided by faculty mentors.'], ['Junior Software Developer (Internship), EthicCoders', 'Remote, 2021. Worked on Flutter apps for Android and iOS, including Joyful Lips, a digital version of a book. Also tested apps, supported customers and made launch material.']] },
-      { id: 'edu', title: 'Education and research', items: [['B.Tech in Computer Science Engineering (AI and ML)', 'Karunya Institute of Technology and Sciences, 2023 to 2027.'], ['Physics-Guided Residual Super-Resolution for Thermal Infrared Satellite Imagery', 'Published at IEEE ICECA 2026.'], ['Smart Security Management using IoT and HC-05 Bluetooth Module', 'Presented at ICISC 2024 and published on IEEE Xplore.']] },
+      { id: 'work', title: 'Experience', items: [['Software Engineering Intern, Graceful Management Systems', 'Remote, January to December 2025, with a US team. Automated Ubuntu server setup, which cut deployment time by 70%. Built Azure DevOps delivery pipelines, deployed containerized microservices, and designed the data schemas for a retrieval-based AI application.'], ['Computer Vision Engineer (Trainee), Karunya Innovation and Design Studio', 'Coimbatore, July to December 2024. Ran live CCTV analytics with NVIDIA DeepStream and cut the delay of YOLOv8 and Mask R-CNN by 60% with TensorRT.'], ['Industrial Trainee, Intel Unnati Program', '2025. Built a visual search engine with a team of three, guided by faculty mentors.'], ['Junior Software Developer (Internship), EthicCoders', 'Remote, 2021. Worked on Flutter apps for Android and iOS, including Joyful Lips, a digital version of a book. Also tested apps, supported customers and made launch material.']] },
+      { id: 'edu', title: 'Education and research', items: [['B.Tech in Computer Science Engineering (AI and ML)', 'Karunya Institute of Technology and Sciences, 2023 to 2027.'], ['Physics-Guided Residual Super-Resolution for Thermal Infrared Satellite Imagery', 'Published at IEEE ICECA 2026.', 'https://ieeexplore.ieee.org/document/11790201/'], ['Smart Security Management using IoT and HC-05 Bluetooth Module', 'Presented at ICISC 2024 and published on IEEE Xplore.', 'https://ieeexplore.ieee.org/document/10677592/']] },
       { id: 'skills', title: 'Skills', items: [['Programming', 'Python, SQL, Bash and Rust'], ['Backend and data', 'REST APIs, microservices, PostgreSQL, MongoDB, MySQL, Redis, Apache Kafka, MQTT, ChromaDB and HNSW indexing'], ['Cloud and infrastructure', 'Azure, Azure DevOps, Azure Container Registry, Docker, Kubernetes, CI/CD, Linux, Netplan, networking, SSH and Grafana'], ['AI and computer vision', 'PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, ONNX, TensorRT, NVIDIA DeepStream, YOLOv8, Mask R-CNN, CLIP and RasterIO']] },
       { id: 'lead', title: 'Leadership and awards', items: [['Bharatiya Antariksh Hackathon 2025, ISRO', '4th place nationally, as team lead.'], ['Smart India Hackathon 2025, ISRO track', 'Top 5 in the Grand Finale.'], ['Campus Lead, Google Developer Groups', '2024 to 2025. Led a student engineering community, its workshops and a state-level hackathon.'], ['Student Coordinator, Institution’s Innovation Council', 'Nov 2024 to Nov 2025. Coordinated student work for the Ministry of Education’s Innovation Cell.'], ['Workshops', 'Taught Python to IGCSE students, data science to college students and Arduino to school children.'], ['First places', 'A technical quiz, IoT Odyssey MK24 and the Academic Incentive Award.']] },
       { id: 'cert', title: 'Certifications', items: [['Cloud and data', 'Microsoft Azure Fundamentals, SnowPro Associate: Platform and MongoDB'], ['AI', 'NVIDIA Deep Learning and AI on Jetson Nano, Duke University: RAG, University of London: Machine Learning for All, Scaler: PyTorch and OpenCV Bootcamp'], ['Industry', 'Intel Unnati Industrial Training Program']] },
@@ -407,10 +420,12 @@ class Component extends DCLogic {
     ];
     const B = [['CrossSensor SISR', 12.3, '0.45'], ['TR-MISR', 32, '0.40'], ['MAT-light ×2', 33.5, '0.91'], ['SPOT6 interpolated SISR', 35.39, '0.88'], ['ESC-MISR', 39, '0.84'], ['HighRes-Net (original)', 41.5, '0.96'], ['Our dual SwinIR', 41.45, '0.97']];
     const T = [['Backend', 'Cloud', 'Applied AI', 'Distributed systems', 'Computer vision', 'Edge devices', 'Automation', 'Research'], ['Python', 'PyTorch', 'Docker', 'Kubernetes', 'Azure', 'Kafka', 'Rust', 'TensorRT', 'PostgreSQL', 'Linux'], ['Satellite images', 'Heat images', 'Visual search', 'Self-repairing AI', 'Connected devices', 'Live object detection', 'Campus analytics']];
+    const told = (copied) => { this.setState({ copied }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: '' }), 2600); };
     return {
+      copyMail: () => { navigator.clipboard ? navigator.clipboard.writeText('itscyriljacob@gmail.com').then(() => told('Copied'), () => told('Couldn’t copy')) : told('Couldn’t copy'); }, copyLabel: st.copied || 'Copy my email',
       rollRef: this.setRoll, rollText: T.map((x) => x.join(', ')).join('. ') + '.', rows: T.map((x) => ({ sets: Array(7).fill(x.map((y) => y + '\u2003\u2003').join('')) })),
       rollToggle: () => this.setState({ still: !st.still }), rollLabel: st.still ? 'Play the moving words' : 'Pause the moving words', rollIcon: st.still ? 'M3 1l10 6-10 6z' : 'M2 1h3.5v12H2zM8.5 1H12v12H8.5z',
-      canvas: this.setCanvas, head: d[1], text: d[2], button: d[3], href: '#' + d[4], alt: d[5], now: d[0],
+      isMe: n === 0, notMe: n > 0, canvas: this.setCanvas, head: d[1], text: d[2], button: d[3], href: '#' + d[4], alt: d[5], now: d[0],
       openFromHero: (e) => { if (n > 0) { e.preventDefault(); this.setState({ used: true }); this.flip('open', d[4], d[4], true); } },
       v: p, pos: p * 20 + '%', hintO: st.used ? 0 : 1,
       slide: (e) => { cancelAnimationFrame(this.nraf); this.setState({ p: Number(e.target.value), used: true }); },
@@ -425,7 +440,7 @@ class Component extends DCLogic {
       move: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.mx = e.clientX - r.left; this.my = e.clientY - r.top; },
       leave: () => { this.mx = -9999; this.my = -9999; },
       projects: P.map((x, i) => ({ ...x, ...fold(st.open === x.id), toggle: () => this.flip('open', x.id, x.id), nextTitle: P[(i + 1) % P.length].title, goNext: () => { const y = P[(i + 1) % P.length].id; this.flip('open', y, y, true); } })),
-      resume: C.map((x) => ({ id: 'cv-' + x.id, title: x.title, items: x.items.map((y) => ({ t: y[0], s: y[1], href: y[2] || '' })), ...fold(st.cv === x.id), toggle: () => this.flip('cv', x.id, 'cv-' + x.id) })),
+      resume: C.map((x) => ({ id: 'cv-' + x.id, title: x.title, items: x.items.map((y) => ({ t: y[0], s: y[1], href: y[2] || '', plain: !y[2], where: /ieee/.test(y[2] || '') ? 'Read it on IEEE Xplore' : 'Read it on Medium' })), ...fold(st.cv === x.id), toggle: () => this.flip('cv', x.id, 'cv-' + x.id) })),
       bench: B.map((x, i) => ({ name: x[0], bar: (x[1] / 45) * 100 + '%', score: x[1].toFixed(2) + ' dB, SSIM ' + x[2], w: i === 6 ? 600 : 400, fill: i === 6 ? '#15191d' : '#9aa2a8' }))
     };
   }
@@ -433,6 +448,7 @@ class Component extends DCLogic {
 
 start(Component);
 </script>
+<nav id="menu" aria-label="Quick menu"><div><a href="#top">Cyril Jacob</a><a href="#work">Projects</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div></nav>
 <svg id="trail" aria-hidden="true"><defs><mask id="drawn" maskUnits="userSpaceOnUse"><path fill="none" stroke="#fff" stroke-width="16"/></mask></defs><path mask="url(#drawn)" fill="none" stroke="#8d969d" stroke-linecap="round" stroke-dasharray="0 14"/><circle fill="#15191d"/></svg>
 <script>
 // The scroll effects. Reads and steers the component (__c) that draws the page.
@@ -521,12 +537,36 @@ start(Component);
     e.target.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 800, delay: i * 70, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
   }), { threshold: 0.2 });
 
+  // The menu slides in when someone scrolls back up, and leaves when they read on.
+  let at = scrollY, up = 0;
+  const menu = () => {
+    const d = scrollY - at; at = scrollY; up = d < 0 ? up - d : d > 0 ? 0 : up;
+    if (c.gliding || $('.hero header').getBoundingClientRect().bottom > 0 || d > 0) root.classList.remove('menu');
+    else if (up > 30) root.classList.add('menu');
+  };
+
+  // Plays the Inference Autopilot recording only while it is on screen.
+  const film = $('video.ap'); let playing = false;
+  if (film) { film.muted = true; new IntersectionObserver((all) => {
+    const e = all[all.length - 1], now = !calm.matches && e.isIntersecting && e.intersectionRatio > 0.4;
+    if (now && !playing) { film.currentTime = 0; film.play().catch(() => {}); }
+    if (!now && playing) film.pause();
+    playing = now;
+  }, { threshold: [0, 0.4, 0.6] }).observe(film); }
+
+  // Counts the clicks that matter, without cookies, through the visitor counter when it is there.
+  addEventListener('click', (e) => {
+    const a = e.target.closest('a,button'), go = a && a.getAttribute('href') || ''; if (!a || !window.goatcounter || !goatcounter.count) return;
+    const path = /\.pdf$/.test(go) ? 'click-resume' : go.startsWith('mailto:') ? 'click-email' : a.matches('.copy-mail') ? 'click-copy-email' : go.includes('linkedin.com') ? 'click-linkedin' : go.includes('github.com') ? 'click-github' : '';
+    if (path) goatcounter.count({ path, title: path.replace(/-/g, ' '), event: true });
+  });
+
   let seen = '';
   const size = () => {
-    root.classList.toggle('pin', on()); const H = hero.offsetHeight; T = Math.min(0, tall() - H); len = Math.round(tall() * 0.8 * SEG); seen = root.clientWidth + ',' + tall();
+    root.classList.toggle('pin', on()); const H = hero.offsetHeight; T = Math.min(0, tall() - H); len = Math.round(tall() * 0.4 * SEG); seen = root.clientWidth + ',' + tall();
     story.style.setProperty('--t', T + 'px'); story.style.height = on() ? H + len + 'px' : ''; route(); picture();
   };
-  let raf = 0; const tick = () => { raf = 0; check(); picture(); trail(); }, check = () => { if (seen !== root.clientWidth + ',' + tall()) size(); };
+  let raf = 0; const tick = () => { raf = 0; check(); picture(); trail(); menu(); }, check = () => { if (seen !== root.clientWidth + ',' + tall()) size(); };
   addEventListener('scroll', () => { raf = raf || requestAnimationFrame(tick); }, { passive: true });
   addEventListener('resize', check); calm.addEventListener('change', () => { c.setState({}); size(); });
   new ResizeObserver(route).observe($('main'));
@@ -535,21 +575,5 @@ start(Component);
 </script>
 <noscript><p style="font:19px/1.5 sans-serif;padding:24px">This page needs JavaScript. You can read <a href="/agent.md">the plain text version</a> or email itscyriljacob@gmail.com.</p></noscript>
 <script data-goatcounter="https://cj445.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>
-// Plays the Inference Autopilot recording only while it is on screen, and never for people who prefer less motion.
-(() => {
-  const v = document.querySelector('video.ap');
-  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  v.muted = true;
-  let seen = false;
-  new IntersectionObserver((all) => {
-    const e = all[all.length - 1];
-    const now = e.isIntersecting && e.intersectionRatio > 0.4;
-    if (now && !seen) { v.currentTime = 0; v.play().catch(() => {}); }
-    if (!now && seen) v.pause();
-    seen = now;
-  }, { threshold: [0, 0.4, 0.6] }).observe(v);
-})();
-</script>
 </body>
 </html>

@@ -262,11 +262,13 @@ export const publications = [
     title: 'Physics-Guided Residual Super-Resolution for Thermal Infrared Satellite Imagery',
     venue: 'IEEE ICECA 2026',
     status: 'Published',
+    href: 'https://ieeexplore.ieee.org/document/11790201/',
   },
   {
     title: 'Smart Security Management using IoT and HC-05 Bluetooth Module',
     venue: '2024 8th International Conference on Inventive Systems and Control (ICISC), IEEE',
     status: 'Presented 29–30 Jul 2024, on IEEE Xplore 19 Sep 2024',
+    href: 'https://ieeexplore.ieee.org/document/10677592/',
   },
 ];
 
