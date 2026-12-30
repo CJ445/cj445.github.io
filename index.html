@@ -31,9 +31,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:64px;heigh
 input[type=range]::-moz-range-thumb{width:64px;height:64px;border:0;border-radius:50%;background:transparent}
 input[type=range]:focus-visible{outline:2px solid #15191d;outline-offset:2px;border-radius:32px}
 .hero{height:clamp(660px,100vh,880px);height:clamp(660px,100svh,880px)}.copy{max-width:600px}.copy p{text-wrap:pretty}.now{display:none}
-.strip{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.strip::-webkit-scrollbar{display:none}
-.strip figure{flex:none;width:min(86%,560px);margin:0;scroll-snap-align:start}.strip img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#d9dcdf}.strip figcaption{margin-top:12px;font-size:17px;line-height:1.45;color:#3b434a}
-.strip:focus-visible{outline:2px solid #15191d;outline-offset:6px}.arrow{width:48px;height:48px;border-radius:50%;border:1px solid #15191d;background:transparent;color:#15191d;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.arrow:hover{background:#15191d;color:#fff}
+.stage{--w:min(84%,700px);position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.stage.held{cursor:grabbing}.stage::before{content:"";display:block;width:var(--w);aspect-ratio:3/2}
+.stage figure{position:absolute;left:50%;top:0;width:var(--w);margin:0;will-change:transform,opacity;transform:translateX(-50%);opacity:0}.stage img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#d9dcdf;pointer-events:none}
+.stage:focus-visible{outline:2px solid #15191d;outline-offset:6px}.cap{margin:18px auto 0;text-align:center;max-width:36em;min-height:1.5em;font-size:19px;color:#3b434a}@media(max-width:600px){.cap{min-height:3em}}
+.ring{position:relative}.fillring{position:absolute;inset:-1px;transform:rotate(-90deg)}.fillring circle{stroke-dashoffset:100}
+.arrow{width:48px;height:48px;border-radius:50%;border:1px solid #15191d;background:transparent;color:#15191d;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}@media(hover:hover){.arrow:hover{background:#15191d;color:#fff}.ring:hover .fillring{stroke:#a9b1b7}}
 @media(max-width:1099px){.hero{height:clamp(730px,100vh,900px);height:clamp(730px,100svh,900px)}.copy{max-width:none}.stops{display:none!important}.now{display:flex}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .bar{background:#ecedee}@media(min-height:520px){.bar:has(button[aria-expanded=true]){position:sticky;top:0;z-index:2;box-shadow:0 1px #c3c8cc}}
@@ -144,9 +146,10 @@ html.pin .hero{position:sticky!important;top:var(--t,0px)}
     <section id="glimpses" aria-labelledby="gl">
       <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; margin-bottom: 32px">
         <div style="flex: 1 1 300px; min-width: 0"><h2 id="gl" style="margin: 0 0 12px; font-weight: 500; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.04em">Glimpses</h2><p style="margin: 0; color: #3b434a">Workshops, hackathons, events and the people I work with.</p></div>
-        <div style="display: flex; gap: 10px; align-items: center"><span aria-live="polite" style="margin-right: 8px; color: #3b434a">{{shotAt}}</span><button type="button" class="arrow" onClick="{{shotBack}}" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"></path></svg></button><button type="button" class="arrow" onClick="{{shotNext}}" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"></path></svg></button></div>
+        <div style="display: flex; gap: 10px; align-items: center"><span style="margin-right: 8px; color: #3b434a; font-variant-numeric: tabular-nums">{{shotAt}}</span><button type="button" class="arrow" onClick="{{shotHold}}" aria-label="{{shotHoldLabel}}"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="{{shotIcon}}"></path></svg></button><button type="button" class="arrow" onClick="{{shotBack}}" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"></path></svg></button><button type="button" class="arrow ring" onClick="{{shotNext}}" aria-label="Next photo"><svg class="fillring" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#15191d" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="22.5" pathLength="100" stroke-dasharray="100 100"></circle></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"></path></svg></button></div>
       </div>
-      <div ref="{{shotRef}}" class="strip" tabindex="0" role="group" aria-label="Photos"><sc-for list="{{shots}}" as="g" hint-placeholder-count="3"><figure><img src="{{g.src}}" alt="{{g.alt}}" loading="lazy" draggable="false" style="object-position: {{g.at}}"><figcaption>{{g.cap}}</figcaption></figure></sc-for></div>
+      <div ref="{{shotRef}}" class="stage" tabindex="0" role="group" aria-roledescription="slideshow" aria-label="Photos. Use the left and right arrow keys."><sc-for list="{{shots}}" as="g" hint-placeholder-count="12"><figure aria-hidden="{{g.off}}"><img src="{{g.src}}" alt="{{g.alt}}" loading="lazy" draggable="false" style="object-position: {{g.at}}"></figure></sc-for></div>
+      <p ref="{{capRef}}" class="cap" aria-live="{{shotLive}}">{{shotCap}}</p>
     </section>
 
     <section id="resume">
@@ -194,20 +197,77 @@ function start(C){
 
 
 class Component extends DCLogic {
-  state = { p: 0, used: false, open: '', cv: 'work', still: false, copied: '', shot: 0 };
+  state = { p: 0, used: false, open: '', cv: 'work', still: false, copied: '', shot: 0, calm: false, byHand: false };
   mx = -9999; my = -9999; at = 0;
   setCanvas = (el) => { this.el = el; };
-  setShots = (el) => {
-    if (this.strip === el) return; this.strip = el;
-    el.addEventListener('scroll', () => {
-      const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4, all = [...el.children], n = end ? all.length - 1 : all.findIndex((f) => f.offsetLeft - el.offsetLeft >= el.scrollLeft - f.offsetWidth / 2);
-      if (n >= 0 && n !== this.state.shot && !this.sliding) this.setState({ shot: n });
-    }, { passive: true });
-  };
-  // Goes to a photo, and round to the other end after the last one.
-  slideTo(n) {
-    const all = this.strip.children, k = (n + all.length) % all.length; this.sliding = true; clearTimeout(this.st2); this.st2 = setTimeout(() => { this.sliding = false; }, 700);
-    this.setState({ shot: k }); this.strip.scrollTo({ left: all[k].offsetLeft - all[0].offsetLeft, behavior: this.rm && this.rm.matches ? 'instant' : 'smooth' });
+  setCap = (el) => { this.capEl = el; };
+  setShots = (el) => { if (this.stage !== el) { this.stage = el; this.at2 = 0; this.to = 0; } };
+  // The slideshow. The photo in the middle is full size, its neighbours sit back, and the row has no end.
+  show() {
+    const el = this.stage; if (!el) return;
+    const all = [...el.children], N = all.length, ring = document.querySelector('.fillring circle'), STAY = 4200;
+    let v = 0, raf = 0, last = 0, held = false, wait = null, id = null, x0 = 0, t0 = 0, hand = 0, moved = 0, near = false, over = false;
+    const mod = (n) => ((n % N) + N) % N, step = () => all[0].offsetWidth * 1.0 + Math.max(10, all[0].offsetWidth * 0.02);
+    const place = () => {
+      const w = step();
+      all.forEach((f, i) => {
+        let d = mod(i - this.at2 + N / 2) - N / 2; const far = Math.min(1, Math.abs(d)), s = 1 - far * 0.12;
+        f.style.transform = 'translateX(-50%) translate3d(' + (d * w - Math.sign(d) * Math.min(1, Math.abs(d)) * w * 0.06).toFixed(2) + 'px,0,0) scale(' + s.toFixed(4) + ')';
+        f.style.opacity = Math.abs(d) > 2.2 ? 0 : (1 - far * 0.62).toFixed(3); f.style.zIndex = far < 0.5 ? 1 : 0;
+      });
+    };
+    // A soft spring: quick to answer, then it settles without wobbling.
+    const run = (t) => {
+      const dt = Math.min(0.032, (t - (last || t)) / 1000 || 0.016); last = t;
+      if (!held) { v += ((this.to - this.at2) * 70 - v * 15.5) * dt; this.at2 += v * dt; }
+      if (!held && Math.abs(this.to - this.at2) < 0.0006 && Math.abs(v) < 0.004) { this.at2 = this.to = mod(this.to); v = 0; place(); raf = 0; return; }
+      place(); raf = requestAnimationFrame(run);
+    };
+    const go = () => { if (this.rm.matches) { this.at2 = this.to = mod(this.to); v = 0; place(); } else if (!raf) { last = 0; raf = requestAnimationFrame(run); } };
+    // The ring is the clock. It pauses whenever someone is looking closely, and picks up where it was.
+    let clock = null;
+    const tick = () => {
+      if (clock) clock.cancel(); clock = null; if (this.rm.matches) return;
+      clock = ring.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: STAY }); clock.onfinish = () => this.slide(1, true); flow();
+    };
+    const flow = () => { if (clock) { if (near && !over && !held && !this.state.calm && !document.hidden) clock.play(); else clock.pause(); } };
+    this.flow = flow;
+    this.slide = (by, auto) => {
+      this.to = Math.round(this.to) + by; const n = mod(this.to);
+      this.setState({ shot: n, byHand: !auto }); go(); tick();
+      if (!this.rm.matches) this.capEl.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    };
+    const grab = (e) => { held = true; id = e.pointerId; x0 = e.clientX; t0 = performance.now(); hand = 0; v = 0; wait = null; try { el.setPointerCapture(id); } catch (_) { /* the pointer has already gone */ } el.classList.add('held'); flow(); go(); };
+    el.addEventListener('pointerdown', (e) => {
+      if (held || (e.pointerType === 'mouse' && e.button)) return; moved = 0;
+      if (e.pointerType === 'mouse') grab(e); else wait = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (wait && e.pointerId === wait.id) { const dx = Math.abs(e.clientX - wait.x), dy = Math.abs(e.clientY - wait.y); if (dx > 6 && dx > dy * 1.3) grab(e); else if (dy > 10) wait = null; }
+      if (!held || e.pointerId !== id) return;
+      const dx = e.clientX - x0, t = performance.now(), dt = Math.max(4, t - t0) / 1000; x0 = e.clientX; t0 = t; moved += Math.abs(dx);
+      this.at2 -= dx / step(); hand += (-dx / step() / dt - hand) * 0.4; if (this.rm.matches) place();
+    });
+    const up = (e) => {
+      if (e.type === 'lostpointercapture' && e.target !== el) return;
+      if (wait && e.pointerId === wait.id) { wait = null; if (e.type === 'pointerup') pick(e); return; }
+      if (!held || e.pointerId !== id) return; held = false; el.classList.remove('held');
+      if (moved < 6 && e.type === 'pointerup') { pick(e); return; }
+      if (performance.now() - t0 > 90) hand = 0;
+      // A flick moves on by one photo. A slow drag settles on whichever is closest.
+      const from = Math.round(this.to), want = Math.abs(hand) > 0.7 ? (hand > 0 ? Math.floor(this.at2) + 1 : Math.ceil(this.at2) - 1) : Math.round(this.at2);
+      v = Math.max(-9, Math.min(9, hand)); if (want === from) { go(); flow(); } else this.slide(want - from);
+    };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((k) => el.addEventListener(k, up));
+    // A click on a photo at the side brings it to the middle.
+    const pick = (e) => { const b = el.getBoundingClientRect(), off = e.clientX - b.left - b.width / 2; if (Math.abs(off) > all[0].offsetWidth / 2) this.slide(off > 0 ? 1 : -1); else { go(); flow(); } };
+    el.addEventListener('keydown', (e) => { const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (by) { e.preventDefault(); this.slide(by); } });
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { over = true; flow(); } }); el.addEventListener('pointerleave', () => { over = false; flow(); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) { over = true; flow(); } }); el.addEventListener('blur', () => { over = false; flow(); });
+    document.addEventListener('visibilitychange', flow); new ResizeObserver(place).observe(el); this.rm.addEventListener('change', () => { place(); tick(); });
+    new IntersectionObserver((a) => { near = a[a.length - 1].intersectionRatio > 0.45; flow(); }, { threshold: [0, 0.45, 0.6] }).observe(el);
+    const early = new IntersectionObserver((a) => { if (a[a.length - 1].isIntersecting) { all.forEach((f) => { f.firstElementChild.loading = 'eager'; }); early.disconnect(); } }, { rootMargin: '900px 0px' }); early.observe(el);
+    place(); tick();
   }
   setRoll = (el) => { this.rollEl = el; };
   componentDidMount() {
@@ -216,7 +276,7 @@ class Component extends DCLogic {
     this.rm.addEventListener('change', this.onRm);
     this.onSize = () => { if (this.rm.matches) this.start(); };
     addEventListener('resize', this.onSize);
-    this.roll();
+    this.roll(); this.show();
     const want = (location.hash || '').slice(1);
     if (['auto', 'sat', 'heat', 'search', 'iot', 'cctv', 'demo'].includes(want)) { this.setState({ open: want }); const a = document.getElementById(want); if (a) this.glide(a); }
     fetch('/portrait-dots.json').then((r) => r.json()).then((d) => this.load(d)).catch(() => {});
@@ -459,7 +519,6 @@ class Component extends DCLogic {
     const B = [['CrossSensor SISR', 12.3, '0.45'], ['TR-MISR', 32, '0.40'], ['MAT-light ×2', 33.5, '0.91'], ['SPOT6 interpolated SISR', 35.39, '0.88'], ['ESC-MISR', 39, '0.84'], ['HighRes-Net (original)', 41.5, '0.96'], ['Our dual SwinIR', 41.45, '0.97']];
     // Photos for the gallery: file, description for screen readers, caption, and which part to keep in view.
     const G = [
-      ['/img/workshop.jpg', 'A speaker leading a workshop in a computer lab full of students', 'Data science workshop for Kathir College students, Karunya, 2025', '50% 50%'],
       ['/img/arduino-training.jpg', 'A trainer and several school students looking over a circuit diagram together', 'Teaching Arduino to school students at Karunya, 2024', '50% 50%'],
       ['/img/nvidia.jpg', 'A large group in front of the NVIDIA sign in the office lobby', 'NVIDIA robotics event, Bangalore, 2024', '50% 50%'],
       ['/img/nvidia-team.jpg', 'A group of students standing together in a meeting room at NVIDIA', 'With the Karunya team at NVIDIA, Bangalore', '50% 50%'],
@@ -470,14 +529,16 @@ class Component extends DCLogic {
       ['/img/award.jpg', 'A student receiving an award on stage at Karunya', 'Receiving the Academic Incentive Award, Karunya, 2024', '50% 50%'],
       ['/img/bah-banner.jpg', 'The finale screen naming Team HumbleOps: Cyril Jacob, Basil Shaji and Ayush David', 'Team HumbleOps on the hackathon finale screen', '50% 30%'],
       ['/img/jetson.jpg', 'An NVIDIA Jetson Nano board with cables on its green box', 'Running AI models on an NVIDIA Jetson Nano', '50% 50%'],
-      ['/img/bah-nrsc.jpg', 'The NRSC outreach building in Hyderabad beside a launch vehicle model', 'National Remote Sensing Centre, Hyderabad', '50% 47%']
+      ['/img/bah-nrsc.jpg', 'The NRSC outreach building in Hyderabad beside a launch vehicle model', 'National Remote Sensing Centre, Hyderabad', '50% 47%'],
+      ['/img/workshop.jpg', 'A speaker leading a workshop in a computer lab full of students', 'Data science workshop for Kathir College students, Karunya, 2025', '50% 50%']
     ];
     const T = [['Backend', 'Cloud', 'Applied AI', 'Distributed systems', 'Computer vision', 'Edge devices', 'Automation', 'Research'], ['Python', 'PyTorch', 'Docker', 'Kubernetes', 'Azure', 'Kafka', 'Rust', 'TensorRT', 'PostgreSQL', 'Linux'], ['Satellite imaging', 'Thermal imaging', 'Visual search', 'Inference Autopilot', 'IoT fleet management', 'Object detection', 'Occupancy analytics']];
     const told = (copied) => { this.setState({ copied }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: '' }), 2600); };
     return {
       copyMail: () => { navigator.clipboard ? navigator.clipboard.writeText('itscyriljacob@gmail.com').then(() => told('Copied'), () => told('Couldn’t copy')) : told('Couldn’t copy'); }, copyLabel: st.copied || 'Copy my email',
-      shotRef: this.setShots, shotAt: (st.shot + 1) + ' of ' + G.length, shotBack: () => this.slideTo(this.state.shot - 1), shotNext: () => this.slideTo(this.state.shot + 1),
-      shots: G.map((x) => ({ src: x[0], alt: x[1], cap: x[2], at: x[3] })),
+      shotRef: this.setShots, capRef: this.setCap, shotAt: (st.shot + 1) + ' of ' + G.length, shotCap: G[st.shot][2], shotLive: st.byHand ? 'polite' : 'off', shotBack: () => this.slide(-1), shotNext: () => this.slide(1),
+      shotHold: () => { this.setState({ calm: !st.calm }); this.flow(); }, shotHoldLabel: st.calm ? 'Play the slideshow' : 'Pause the slideshow', shotIcon: st.calm ? 'M3 1l10 6-10 6z' : 'M2 1h3.5v12H2zM8.5 1H12v12H8.5z',
+      shots: G.map((x, i) => ({ src: x[0], alt: x[1], at: x[3], off: i !== st.shot })),
       rollRef: this.setRoll, rollText: T.map((x) => x.join(', ')).join('. ') + '.', rows: T.map((x) => ({ sets: Array(7).fill(x.map((y) => y + '\u2003\u2003').join('')) })),
       rollToggle: () => { this.setState({ still: !st.still }); this.rollTake && this.rollTake(); }, rollLabel: st.still ? 'Play the moving words' : 'Pause the moving words', rollIcon: st.still ? 'M3 1l10 6-10 6z' : 'M2 1h3.5v12H2zM8.5 1H12v12H8.5z',
       isMe: n === 0, notMe: n > 0, canvas: this.setCanvas, head: d[1], text: d[2], button: d[3], href: '#' + d[4], alt: d[5], now: d[0],
